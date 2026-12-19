@@ -43,14 +43,27 @@ KrishiMitra puts four simple tools in one app that works on any phone browser, w
 | 🌦️ | **Weather disease alert** | 7-day forecast (Open-Meteo) → **Low / Medium / High** risk for fungal disease and late blight, with the reasons explained |
 | 💧 | **Resource optimizer** | 7-day irrigation schedule, NPK fertilizer plan in kg and bags, best day to apply, and **estimated ₹ savings** |
 | 🏡 | **Farm dashboard** | Scan history, crop health trend chart, active alerts |
+| 🔊 | **Voice readout** | Results read aloud in **Tamil or English**, for farmers who find reading hard |
+| 📤 | **Share & report** | Share a result on **WhatsApp** in one tap, or **print / save as PDF** to show the agriculture officer |
+| 📲 | **Install as an app** | Add to the phone's home screen; opens and shows saved data even **offline** |
 
 Designed for farmers: **light theme, big buttons, simple words, one-tap Tamil ↔ English**, works on low-end phones.
+
+**Two layouts, one tap apart:** 📱 **Mobile view** (bottom tab bar, one column) and 🖥️ **Website view** (side menu,
+form and result side by side). The app picks the right one for the screen automatically, and the farmer or a judge
+can switch at any time with the 📱 / 🖥️ buttons in the header. The choice is remembered.
 
 ## 📸 Screenshots
 
 | Scan result | Weather risk | Water & fertilizer plan | Farm dashboard |
 |---|---|---|---|
 | ![Scan result](docs/screenshots/result.jpg) | ![Weather risk](docs/screenshots/weather.jpg) | ![Plan](docs/screenshots/plan.jpg) | ![Dashboard](docs/screenshots/farm.jpg) |
+
+**🖥️ Website view** (same app on a laptop: side menu, form and result side by side)
+
+| Weather risk | Farm dashboard |
+|---|---|
+| ![Website view: weather](docs/screenshots/website-weather.jpg) | ![Website view: dashboard](docs/screenshots/website-farm.jpg) |
 
 > Screenshots were taken in demo mode. Replace them with screenshots from your trained model and your phone
 > (save them in `docs/screenshots/` with the same file names).
@@ -136,7 +149,7 @@ Training details and accuracy: [`ml/README.md`](ml/README.md).
 
 | Layer | Technology |
 |---|---|
-| Frontend | HTML5, Tailwind CSS v4 (pre-built), vanilla JavaScript, SVG chart |
+| Frontend | HTML5, Tailwind CSS v4 (pre-built), vanilla JavaScript, SVG chart, Web Speech API, Web Share API, PWA (service worker) |
 | Backend | Python 3.11, FastAPI, Uvicorn, Pydantic |
 | AI / ML | TensorFlow / Keras, MobileNetV2 transfer learning, NumPy, Pillow |
 | Data | SQLite, JSON knowledge base (English + Tamil) |
@@ -155,7 +168,7 @@ krishimitra_crop_health_assisstant/
 │   ├── routers/              # predict, weather, optimizer, dashboard, meta
 │   ├── services/             # classifier, knowledge, weather, risk, optimizer, alerts
 │   └── data/                 # diseases.json (EN+TA), crops.json, locations.json, class_names.json
-├── frontend/                 # index.html, css/, js/ (served by FastAPI)
+├── frontend/                 # index.html, css/, js/ (app.js, features.js), manifest.json, sw.js, icons/
 ├── ml/                       # train.py, download_dataset.py, Colab notebook, training guide
 ├── models/                   # trained model goes here
 ├── tests/                    # pytest suite
@@ -229,6 +242,10 @@ internet is needed).
 | Weather risk | Weather → Ooty (Nilgiris) → Potato → Check risk | Overall risk, reasons, 7-day forecast |
 | Optimizer | Plan → Tomato, 2 acres, Red soil, Flowering → Make my plan | Savings, 7-day schedule, fertilizer in kg/bags |
 | Dashboard | My farm | Scan count, trend chart, alerts (dismiss works), history (delete works) |
+| Layouts | Tap 📱 **Mobile** and 🖥️ **Website** in the header (try on a laptop and a phone) | Bottom tab bar vs side menu with side-by-side panels; choice kept after reload |
+| Voice | On any result tap 🔊 **Listen** (in English, then in தமிழ்) | Result read aloud; tap ⏹️ **Stop** to end |
+| Share / PDF | Tap 📤 **Share**, then 🖨️ **Print / PDF** → "Save as PDF" | WhatsApp / share sheet opens; clean one-page report |
+| Install & offline | Phone Chrome: tap 📲 **Install** (iPhone: Share → Add to Home Screen); then turn off internet and open it | App icon on home screen; opens offline with a blue "offline" banner |
 | Offline weather | Disconnect internet → Check risk | Friendly error; Plan still works with typical values |
 
 ## 🔌 API endpoints

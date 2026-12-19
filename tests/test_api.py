@@ -93,3 +93,17 @@ def test_dashboard_and_delete(client):
     assert dash["stats"]["total_scans"] >= 1 and dash["trend"]
     assert client.delete(f"/api/scans/{sid}").status_code == 200
     assert client.get(f"/api/scans/{sid}").status_code == 404
+
+
+def test_app_files_for_install_and_offline(client):
+    """The web app can be installed (manifest + icons) and works offline (service worker)."""
+    manifest = client.get("/manifest.json")
+    assert manifest.status_code == 200
+    data = manifest.json()
+    assert data["display"] == "standalone" and len(data["icons"]) >= 2
+    for icon in data["icons"]:
+        assert client.get(icon["src"]).status_code == 200
+    assert client.get("/sw.js").status_code == 200
+    assert client.get("/js/features.js").status_code == 200
+    page = client.get("/").text
+    assert 'data-layout="mobile"' in page and 'data-layout="desktop"' in page

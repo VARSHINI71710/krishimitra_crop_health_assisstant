@@ -41,9 +41,9 @@
   function toast(message, kind = 'error') {
     const el = $('#toast');
     el.textContent = message;
-    el.className = `fixed top-20 left-1/2 -translate-x-1/2 z-50 max-w-sm w-[92%] rounded-2xl px-4 py-3 shadow-lg text-base toast-${kind}`;
+    el.className = `show toast-${kind}`;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.add('hidden'), 5000);
+    toastTimer = setTimeout(() => { el.className = ''; }, 5000);
   }
 
   /** fetch wrapper: returns JSON or throws an Error with the server's message. */
@@ -61,6 +61,10 @@
   }
 
   async function withLoading(loaderSel, resultSel, buttonEl, fn) {
+    KM.Voice.stop();
+    const col = $(loaderSel).closest('.col-result');
+    const placeholder = col && col.querySelector('.result-placeholder');
+    if (placeholder) show(placeholder, false);
     show($(loaderSel), true);
     show($(resultSel), false);
     if (buttonEl) buttonEl.disabled = true;
@@ -88,6 +92,7 @@
   }
 
   $('#langToggle').addEventListener('click', () => {
+    KM.Voice.stop();
     state.lang = state.lang === 'en' ? 'ta' : 'en';
     save('km_lang', state.lang);
     applyI18n();
@@ -97,6 +102,7 @@
   function showView(name) {
     if (!['scan', 'weather', 'plan', 'farm'].includes(name)) name = 'scan';
     state.view = name;
+    KM.Voice.stop();
     document.querySelectorAll('.view').forEach(v => show(v, v.id === `view-${name}`));
     document.querySelectorAll('.nav-btn').forEach(b => {
       if (b.dataset.view === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
@@ -215,6 +221,7 @@
           ${top3}
         </details>
       </div>
+      ${actionBar('scan')}
 
       <div class="card">
         ${section('🌿', 'organic', tr.organic, 'bg-leaf-50 -mx-2 px-2 rounded-xl')}
@@ -227,6 +234,7 @@
 
       <button id="scanAgain" class="btn-outline w-full mb-4">📷 ${esc(t('scanAnother'))}</button>`;
     show($('#scanResult'), true);
+    bindActionBar($('#scanResult'), 'scan');
     $('#scanAgain').addEventListener('click', resetScan);
   }
 
@@ -236,6 +244,9 @@
     show($('#previewWrap'), false);
     show($('#pickButtons'), true);
     show($('#scanResult'), false);
+    KM.Voice.stop();
+    const ph = document.querySelector('.result-placeholder[data-for="scan"]');
+    if (ph) show(ph, true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -363,12 +374,15 @@
         <p class="text-lg font-bold mt-1">${esc(t('overallRisk'))}</p>
         <p class="mt-2"><span class="badge lvl-${r.overall} !text-2xl !px-6 !py-2">${esc(t(r.overall))}</span></p>
       </div>
+      ${actionBar('weather')}
       <div class="card">
         <h3 class="sub-title">✅ ${esc(t('whatToDo'))}</h3>
         <div class="advice">${list(L(r.advice))}</div>
       </div>
-      ${riskCard('fungalRisk', r.fungal)}
-      ${riskCard('blightRisk', r.blight)}
+      <div class="pair-grid">
+        ${riskCard('fungalRisk', r.fungal)}
+        ${riskCard('blightRisk', r.blight)}
+      </div>
       <div class="card">
         <h3 class="sub-title">📅 ${esc(t('next7'))}</h3>
         <div class="day-strip">${days}</div>
@@ -378,6 +392,7 @@
         </details>
       </div>`;
     show($('#weatherResult'), true);
+    bindActionBar($('#weatherResult'), 'weather');
   }
 
   // ============================================================== PLAN ====
@@ -459,6 +474,7 @@
         ${waterLine}
         <p class="text-lg">🌾 ₹${num(s.fertilizer_rupees_season)} · ${esc(t('fertSeason'))}</p>
       </div>
+      ${actionBar('plan')}
 
       <div class="card">
         <h3 class="sub-title">💧 ${esc(t('waterSchedule'))}</h3>
@@ -485,6 +501,7 @@
         </details>
       </div>`;
     show($('#planResult'), true);
+    bindActionBar($('#planResult'), 'plan');
   }
 
   // ============================================================== FARM ====
@@ -545,6 +562,7 @@
         <div class="col-span-2 sm:col-span-1">${tile(t('commonDisease'), common ? esc(L(common)) : '-', 'text-stone-800 !text-lg')}</div>
       </div>
 
+      <div class="farm-grid">
       <div class="card"><h3 class="sub-title">🔔 ${esc(t('activeAlerts'))} (${d.alerts.length})</h3>${alertsHtml}</div>
 
       <div class="card"><h3 class="sub-title">📈 ${esc(t('healthTrend'))}</h3>
@@ -554,8 +572,9 @@
       <div class="card"><h3 class="sub-title">🗂️ ${esc(t('scanHistory'))}</h3>${scansHtml}</div>
 
       ${d.recent_plans.length ? `<div class="card"><h3 class="sub-title">💧 ${esc(t('recentPlans'))}</h3>${plansHtml}</div>` : ''}
+      </div>
 
-      <p class="text-sm text-stone-500 text-center mb-4">🤖 ${esc(t('model'))}: ${esc(t(d.model.demo_mode ? 'modelDemo' : 'modelReal'))}</p>`;
+      <p class="text-sm text-stone-500 text-center my-4">🤖 ${esc(t('model'))}: ${esc(t(d.model.demo_mode ? 'modelDemo' : 'modelReal'))}</p>`;
 
     if (d.trend.length) {
       drawHealthChart($('#trendChart'), d.trend, { healthy: t('healthyPct'), diseased: t('diseased'), title: t('healthTrend') });
@@ -573,8 +592,182 @@
     }));
   }
 
+
+  // ============================================ LISTEN / SHARE / PRINT ====
+  const tt = (key, lang) => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+  const LL = (obj, lang) => (obj && typeof obj === 'object') ? (obj[lang] ?? obj.en ?? '') : (obj ?? '');
+  const sentence = s => { s = String(s || '').trim(); return s && !/[.!?।]$/.test(s) ? s + '.' : s; };
+  const fmtDayIn = (iso, lang) => new Date(iso + 'T00:00:00').toLocaleDateString(lang === 'ta' ? 'ta-IN' : 'en-IN',
+    { weekday: 'short', day: 'numeric', month: 'short' });
+
+  function actionBar(kind) {
+    return `<div class="action-bar" data-kind="${kind}">
+      <button type="button" class="btn-outline" data-act="listen"><span class="act-ico">🔊</span> <span>${esc(t('listen'))}</span></button>
+      <button type="button" class="btn-outline" data-act="share"><span class="act-ico">📤</span> <span>${esc(t('share'))}</span></button>
+      <button type="button" class="btn-outline" data-act="print" title="${esc(t('printHint'))}"><span class="act-ico">🖨️</span> <span>${esc(t('printPdf'))}</span></button>
+    </div>`;
+  }
+
+  function setListening(btn, on) {
+    btn.classList.toggle('speaking', on);
+    btn.innerHTML = on ? `<span class="act-ico">⏹️</span> <span>${esc(t('stop'))}</span>`
+                       : `<span class="act-ico">🔊</span> <span>${esc(t('listen'))}</span>`;
+  }
+
+  function bindActionBar(container, kind) {
+    const bar = container.querySelector('.action-bar');
+    if (!bar) return;
+    const listenBtn = bar.querySelector('[data-act="listen"]');
+    listenBtn.addEventListener('click', async () => {
+      const V = KM.Voice;
+      if (V.speaking) { V.stop(); return; }
+      if (!V.supported) { toast(t('noVoice')); return; }
+      await V.ready();
+      let lang = state.lang;
+      if (lang === 'ta' && !V.hasLanguage('ta')) { toast(t('noTamilVoice'), 'ok'); lang = 'en'; }
+      setListening(listenBtn, true);
+      V.speak(buildText(kind, lang, 'speech'), lang, () => setListening(listenBtn, false));
+    });
+    bar.querySelector('[data-act="share"]').addEventListener('click', async () => {
+      const text = `${buildText(kind, state.lang, 'share')}\n\n${t('sentFrom')} ${location.origin}`;
+      const how = await KM.Share.send(`KrishiMitra · ${t(REPORT_TITLE[kind])}`, text);
+      if (how === 'whatsapp') toast(t('openingWhatsApp'), 'ok');
+    });
+    bar.querySelector('[data-act="print"]').addEventListener('click', () => {
+      KM.Voice.stop();
+      KM.Report.print(buildReport(kind));
+    });
+  }
+
+  const REPORT_TITLE = { scan: 'reportScan', weather: 'reportWeather', plan: 'reportPlan' };
+
+  /** Plain text of a result, for reading aloud ('speech') or sending ('share'). */
+  function buildText(kind, lang, purpose) {
+    const full = purpose === 'share';
+    const take = (arr, n) => (arr || []).slice(0, full ? arr.length : n);
+    const out = [];
+    if (kind === 'scan' && state.last.scan) {
+      const d = state.last.scan, tr = d.treatment;
+      out.push(sentence(`${tt('result', lang)}: ${LL(d.crop, lang)}, ${LL(d.disease, lang)}`));
+      out.push(sentence(`${tt('confidence', lang)} ${Math.round(d.confidence * 100)}%`));
+      if (d.demo_notice) out.push(sentence(LL(d.demo_notice, lang)));
+      const block = (key, items, n) => {
+        const list2 = take(LL(items, lang), n);
+        if (!list2.length) return;
+        out.push(full ? `\n${tt(key, lang)}:\n${list2.map(x => '• ' + x).join('\n')}`
+                      : `${tt(key, lang)}: ${list2.map(sentence).join(' ')}`);
+      };
+      block('organic', tr.organic, 2);
+      if (!d.is_healthy) block('chemical', tr.chemical, 1);
+      block('prevention', tr.prevention, 2);
+      if (full) out.push(`\n⚠️ ${LL(d.safety, lang)}`);
+    } else if (kind === 'weather' && state.last.weather) {
+      const d = state.last.weather, r = d.risk;
+      out.push(sentence(`${d.place}: ${tt('overallRisk', lang)} ${tt(r.overall, lang)}`));
+      out.push(sentence(`${tt('fungalRisk', lang)} ${tt(r.fungal.level, lang)}`));
+      out.push(sentence(`${tt('blightRisk', lang)} ${tt(r.blight.level, lang)}`));
+      if (full) out.push(`\n${tt('why', lang)}\n${LL(r.fungal.reasons, lang).map(x => '• ' + x).join('\n')}`);
+      const adv = take(LL(r.advice, lang), 3);
+      out.push(full ? `\n${tt('whatToDo', lang)}:\n${adv.map(x => '• ' + x).join('\n')}`
+                    : `${tt('whatToDo', lang)}: ${adv.map(sentence).join(' ')}`);
+      if (full) {
+        out.push(`\n${tt('next7', lang)}:`);
+        d.forecast.forEach(f => out.push(`${fmtDayIn(f.date, lang)}: ${Math.round(f.tmax)}°/${Math.round(f.tmin)}°, ${tt('rain', lang)} ${f.rain_mm} mm, ${tt('humidity', lang)} ${Math.round(f.rh_mean)}%`));
+      }
+    } else if (kind === 'plan' && state.last.plan) {
+      const p = state.last.plan, w = p.water, f = p.fertilizer;
+      out.push(sentence(`${LL(p.inputs.crop_name, lang)}, ${p.inputs.acres} ${tt('acresWord', lang)}, ${LL(p.inputs.soil_name, lang)}`));
+      out.push(sentence(`${tt('estSavings', lang)} ₹${num(p.savings.total_rupees)}`));
+      const irr = w.days.filter(d => d.irrigate);
+      if (irr.length) {
+        out.push(full ? `\n${tt('waterSchedule', lang)}:` : sentence(`${tt('irrigate', lang)}:`));
+        irr.forEach(d => out.push(sentence(`${fmtDayIn(d.date, lang)}: ${num(d.litres)} ${tt('litres', lang)}, ${d.pump_hours} ${tt('pumpHours', lang)}`)));
+      } else {
+        out.push(sentence(tt('noIrrigationWeek', lang)));
+      }
+      const now = f.applications.find(a => a.now);
+      if (now) {
+        out.push(full ? `\n${tt('fertPlan', lang)} (${tt('applyNow', lang)}):` : sentence(`${tt('fertPlan', lang)}, ${tt('applyNow', lang)}`));
+        now.products.forEach(pr => out.push(sentence(`${LL(pr.name, lang)}: ${pr.kg} kg (${pr.bags} ${tt('bags', lang)})`)));
+        out.push(sentence(LL(now.when, lang)));
+      }
+    }
+    return out.filter(Boolean).join(full ? '\n' : ' ');
+  }
+
+  /** Printable report (opens the print dialog: print or "Save as PDF"). */
+  function buildReport(kind) {
+    const lang = state.lang;
+    const now = new Date().toLocaleString(locale(), { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const ul = items => `<ul>${(items || []).map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
+    let body = '', place = state.location ? state.location.name : '';
+
+    if (kind === 'scan' && state.last.scan) {
+      const d = state.last.scan, tr = d.treatment;
+      const top = d.top3.map(x => `<tr><td>${esc(L(x.crop))} · ${esc(L(x.disease))}</td><td>${pct(x.confidence)}</td></tr>`).join('');
+      body = `
+        <div class="hero">
+          ${d.image_url ? `<img src="${esc(d.image_url)}" alt="">` : ''}
+          <div><div>${esc(t('result'))} · ${esc(L(d.crop))}</div>
+            <div class="big">${d.is_healthy ? '✅' : '⚠️'} ${esc(L(d.disease))}</div>
+            <div>${esc(t('confidence'))}: <b>${pct(d.confidence)}</b></div>
+            ${d.demo_notice ? `<div><b>${esc(L(d.demo_notice))}</b></div>` : ''}</div>
+        </div>
+        <h2>${esc(t('otherPossibilities'))}</h2><table>${top}</table>
+        <h2>🌿 ${esc(t('organic'))}</h2>${ul(L(tr.organic))}
+        <h2>🧴 ${esc(t('chemical'))}</h2>${ul(L(tr.chemical))}
+        <h2>🛡️ ${esc(t('prevention'))}</h2>${ul(L(tr.prevention))}
+        <h2>🔎 ${esc(t('symptoms'))}</h2>${ul(L(tr.symptoms))}
+        <h2>❓ ${esc(t('causes'))}</h2>${ul(L(tr.causes))}
+        <p class="note">⚠️ <b>${esc(t('safety'))}:</b> ${esc(L(d.safety))}</p>`;
+    } else if (kind === 'weather' && state.last.weather) {
+      const d = state.last.weather, r = d.risk;
+      place = d.place;
+      const rows = d.forecast.map(f => `<tr><td>${esc(fmtDay(f.date))}</td><td>${f.condition.icon} ${esc(L(f.condition))}</td>
+        <td>${Math.round(f.tmax)}° / ${Math.round(f.tmin)}°</td><td>${f.rain_mm} mm</td><td>${Math.round(f.rh_mean)}%</td></tr>`).join('');
+      body = `
+        <p class="big">${esc(t('overallRisk'))}: ${esc(t(r.overall))}</p>
+        <h2>✅ ${esc(t('whatToDo'))}</h2>${ul(L(r.advice))}
+        <h2>${esc(t('fungalRisk'))}: ${esc(t(r.fungal.level))}</h2>${ul(L(r.fungal.reasons))}
+        <h2>${esc(t('blightRisk'))}: ${esc(t(r.blight.level))}</h2>${ul(L(r.blight.reasons))}
+        <h2>📅 ${esc(t('next7'))}</h2>
+        <table><tr><th>${esc(t('thDay'))}</th><th>${esc(t('thWeather'))}</th><th>${esc(t('thTemp'))}</th>
+          <th>${esc(t('rain'))}</th><th>${esc(t('humidity'))}</th></tr>${rows}</table>
+        <p class="note">${esc(L(r.rules))}</p>`;
+    } else if (kind === 'plan' && state.last.plan) {
+      const p = state.last.plan, w = p.water, f = p.fertilizer;
+      place = p.inputs.place || place;
+      const rows = w.days.map(d => `<tr><td>${esc(fmtDay(d.date))}</td><td>${d.rain_mm} mm</td>
+        <td>${d.irrigate ? '💧 ' + esc(t('irrigate')) : esc(t('noWater'))}</td>
+        <td>${d.irrigate ? num(d.litres) + ' L' : '-'}</td><td>${d.irrigate ? d.pump_hours + ' h' : '-'}</td></tr>`).join('');
+      const apps = f.applications.map(a => `<tr><td>${esc(L(a.stage_name))}${a.now ? ' (' + esc(t('applyNow')) + ')' : ''}</td>
+        <td>${a.products.map(pr => `${esc(L(pr.name))}: ${pr.kg} kg (${pr.bags} ${esc(t('bags'))})`).join('<br>')}</td>
+        <td>₹${num(a.cost_rupees)}</td></tr>`).join('');
+      body = `
+        <p>${esc(L(p.inputs.crop_name))} · ${p.inputs.acres} ac · ${esc(L(p.inputs.soil_name))} · ${esc(L(p.inputs.stage_name))}</p>
+        <p class="big">${esc(t('estSavings'))}: ₹${num(p.savings.total_rupees)}</p>
+        <h2>💧 ${esc(t('waterSchedule'))}</h2>
+        <table><tr><th>${esc(t('thDay'))}</th><th>${esc(t('rain'))}</th><th>${esc(t('thAction'))}</th>
+          <th>${esc(t('thWater'))}</th><th>${esc(t('pumpHours'))}</th></tr>${rows}</table>
+        <p>${esc(t('totalWater'))}: <b>${num(w.total_litres)} L</b> · ${esc(t('usualHabit'))}: ${num(w.baseline_litres)} L</p>
+        <h2>🌾 ${esc(t('fertPlan'))}</h2>
+        ${apps ? `<table><tr><th>${esc(t('growthStage'))}</th><th>${esc(t('thProducts'))}</th><th>${esc(t('cost'))}</th></tr>${apps}</table>` : ''}
+        ${ul(L(f.notes))}
+        <h2>🟤 ${esc(t('soilTip'))}</h2><p>${esc(L(p.soil_note))}</p>
+        <p class="note">${esc(L(p.savings.assumptions))}</p>`;
+    }
+    return `<div class="report">
+      <h1>🌱 KrishiMitra · ${esc(t(REPORT_TITLE[kind]))}</h1>
+      <div class="meta">${esc(t('generated'))}: ${esc(now)}${place ? ` · ${esc(t('placeLabel'))}: ${esc(place)}` : ''} · ${esc(location.host)}</div>
+      ${body}
+      <p class="note">${esc(t('reportNote'))}</p>
+    </div>`;
+  }
+
   // ============================================================== INIT ====
   async function init() {
+    KM.Layout.init();
+    KM.App.init(key => toast(t(key), 'ok'));
     applyI18n();
     showView(location.hash.slice(1) || 'scan');
     try {

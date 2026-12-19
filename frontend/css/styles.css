@@ -91,3 +91,108 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px s
 .chart svg { width: 100%; height: auto; display: block; }
 .chart .axis { stroke: #d6d3d1; stroke-width: 1; }
 .chart text { fill: #57534e; font-size: 13px; font-family: Inter, sans-serif; }
+
+/* =====================================================================
+   LAYOUT: two options, chosen with the 📱 Mobile / 🖥️ Website switch.
+   <html class="layout-mobile">  -> bottom tab bar, one column
+   <html class="layout-desktop"> -> side menu, form + result side by side
+   ===================================================================== */
+.shell { width: 100%; margin: 0 auto; padding-left: 1rem; padding-right: 1rem; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.header-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+.header-btn { min-height: 44px !important; padding: 0.4rem 0.8rem !important; font-size: 0.95rem !important; }
+.view-switch { display: inline-flex; border: 2px solid #86efac; border-radius: 999px; overflow: hidden; background: #fff; }
+.view-opt { min-height: 40px; padding: 0.35rem 0.8rem; font-weight: 700; font-size: 0.9rem; color: #166534;
+  cursor: pointer; white-space: nowrap; }
+.view-opt[aria-pressed="true"] { background: #15803d; color: #fff; }
+.btn-pair { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+@media (min-width: 640px) { .btn-pair { grid-template-columns: 1fr 1fr; } }
+.nav-ico { font-size: 1.5rem; line-height: 1; }
+.pair-grid { display: grid; grid-template-columns: 1fr; gap: 0; }
+.result-placeholder { text-align: center; padding: 3rem 1.5rem; border-style: dashed; border-width: 2px; }
+
+/* ---------- 📱 MOBILE VIEW ---------- */
+.layout-mobile .shell { max-width: 34rem; }
+.layout-mobile .app-body { padding-top: 1rem; padding-bottom: 7rem; }
+.layout-mobile #mainNav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #fff;
+  border-top: 1px solid #e7e5e4; padding-bottom: env(safe-area-inset-bottom); }
+.layout-mobile .nav-items { max-width: 34rem; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+.layout-mobile .nav-foot, .layout-mobile .result-placeholder { display: none; }
+@media (max-width: 430px) { .opt-label, .hide-xs { display: none; } .view-opt { padding: 0.35rem 0.6rem; } }
+/* On a big screen, Mobile view looks like a phone in the middle of the page */
+@media (min-width: 900px) {
+  html.layout-mobile body { background: #e7e5e4; }
+  html.layout-mobile .app-body { background: #fafaf9; min-height: 100vh;
+    box-shadow: 0 0 0 1px #d6d3d1, 0 12px 32px rgba(0, 0, 0, 0.08); }
+}
+
+/* ---------- 🖥️ WEBSITE VIEW ---------- */
+.layout-desktop .shell { max-width: 80rem; padding-left: 1.5rem; padding-right: 1.5rem; }
+.layout-desktop .app-body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem;
+  padding-top: 1.5rem; padding-bottom: 2.5rem; align-items: start; }
+.layout-desktop #mainNav { position: sticky; top: 6.5rem; }
+.layout-desktop .nav-items { display: flex; flex-direction: column; gap: 0.35rem; background: #fff;
+  border: 1px solid #e7e5e4; border-radius: 1.25rem; padding: 0.6rem; }
+.layout-desktop .nav-btn { flex-direction: row; justify-content: flex-start; gap: 0.8rem; min-height: 56px;
+  padding: 0 1rem; border-radius: 0.9rem; font-size: 1.05rem; }
+.layout-desktop .nav-btn:hover { background: #f0fdf4; }
+.layout-desktop .nav-btn[aria-current="page"] { box-shadow: none; background: #15803d; color: #fff; }
+.layout-desktop .nav-foot { font-size: 0.85rem; color: #78716c; padding: 0.9rem 0.6rem; }
+.layout-desktop .view-grid { display: grid; grid-template-columns: minmax(20rem, 27rem) minmax(0, 1fr);
+  gap: 1.5rem; align-items: start; }
+.layout-desktop .pair-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+.layout-desktop .pair-grid > .card { margin-bottom: 1rem; }
+.layout-desktop .farm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
+.layout-desktop .farm-grid > .card { margin-bottom: 0; }
+.layout-desktop .day-strip { grid-auto-columns: minmax(84px, 1fr); }
+
+/* =====================================================================
+   NEW FEATURES: action bar (listen / share / print), report printing
+   ===================================================================== */
+.action-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+.action-bar button { min-height: 54px; font-size: 1rem; padding: 0.5rem 0.4rem; }
+.action-bar button.speaking { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+#toast { display: none; }
+#toast.show { display: block; position: fixed; top: 5.5rem; left: 50%; transform: translateX(-50%); z-index: 50;
+  width: 92%; max-width: 26rem; border-radius: 1rem; padding: 0.75rem 1rem; box-shadow: 0 10px 25px rgba(0,0,0,0.12); }
+
+#printArea { display: none; }
+.report { font-family: Inter, "Noto Sans Tamil", Arial, sans-serif; color: #1c1917; font-size: 12pt; line-height: 1.5; }
+.report h1 { font-size: 20pt; color: #166534; margin: 0 0 4pt; }
+.report h2 { font-size: 13pt; color: #166534; margin: 14pt 0 4pt; border-bottom: 1px solid #d6d3d1; padding-bottom: 2pt; }
+.report .meta { color: #57534e; font-size: 10pt; margin-bottom: 10pt; }
+.report .hero { display: flex; gap: 14pt; align-items: center; margin: 8pt 0; }
+.report .hero img { width: 110pt; height: 110pt; object-fit: cover; border-radius: 8pt; }
+.report .big { font-size: 16pt; font-weight: 800; }
+.report table { border-collapse: collapse; width: 100%; margin-top: 4pt; font-size: 10.5pt; }
+.report th, .report td { border: 1px solid #d6d3d1; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+.report th { background: #f0fdf4; }
+.report ul { margin: 2pt 0 0 16pt; padding: 0; }
+.report .note { font-size: 9.5pt; color: #57534e; margin-top: 12pt; border-top: 1px solid #d6d3d1; padding-top: 6pt; }
+@media print {
+  body > *:not(#printArea) { display: none !important; }
+  #printArea { display: block !important; }
+  html, body { background: #fff !important; }
+  @page { size: A4; margin: 14mm; }
+}
+
+/* ---------- fixes after browser testing ---------- */
+.header-inner { flex-wrap: wrap; row-gap: 0.5rem; }
+.header-inner h1 { white-space: nowrap; }
+.header-actions { margin-left: auto; }
+/* On phones the header scrolls away so it never takes screen space from results */
+.layout-mobile .app-header { position: static; }
+/* Results scroll into view below the sticky header (website view) */
+#scanResult, #weatherResult, #planResult { scroll-margin-top: 8rem; }
+.layout-mobile #scanResult, .layout-mobile #weatherResult, .layout-mobile #planResult { scroll-margin-top: 1rem; }
+/* Risk cards stay stacked: easier to read than two narrow columns */
+.layout-desktop .pair-grid { grid-template-columns: 1fr; gap: 0; }
+.action-bar button { white-space: nowrap; }
+@media (max-width: 430px) {
+  .action-bar button { font-size: 0.95rem; gap: 0.3rem; padding: 0.5rem 0.2rem; }
+  .action-bar .act-ico { display: none; }
+}
+.report ul { list-style: disc; }
+.report li { margin: 1pt 0; }

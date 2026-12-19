@@ -1,0 +1,24 @@
+{
+  "name": "KrishiMitra · கிருஷிமித்ரா",
+  "short_name": "KrishiMitra",
+  "description": "AI crop health assistant for small farmers in Tamil Nadu: leaf disease check, weather alerts, water and fertilizer plan.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fafaf9",
+  "theme_color": "#15803d",
+  "lang": "en-IN",
+  "categories": ["agriculture", "utilities", "education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Scan a leaf", "url": "/#scan", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Weather risk", "url": "/#weather", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Water & fertilizer plan", "url": "/#plan", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
