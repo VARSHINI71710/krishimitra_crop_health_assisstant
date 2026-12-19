@@ -203,7 +203,7 @@ class DiseaseClassifier:
         healthy = [i for i in crop_classes if "healthy" in self.class_names[i].lower()]
         diseased = [i for i in crop_classes if i not in healthy]
 
-        if _lesion_fraction(img) < 0.08 and healthy:
+        if _lesion_fraction(img) < 0.03 and healthy:
             winner = healthy[0]
         else:
             winner = diseased[(digest >> 8) % len(diseased)] if diseased else crop_classes[0]
