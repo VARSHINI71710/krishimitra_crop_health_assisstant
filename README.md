@@ -20,6 +20,11 @@ disease alerts, and plan water and fertilizer use**, with every scan and alert t
 🧠 **Model training:** [`ml/README.md`](ml/README.md) &nbsp;|&nbsp;
 🌐 **Live demo:** **[krishimitra-w2gy.onrender.com](https://krishimitra-w2gy.onrender.com)** (free server: the first visit may take ~1 minute to wake up)
 
+
+> **Status of this submission:** every feature works on the live demo. **Disease detection runs in a clearly
+> labelled demo mode**, because the AI model has not been trained yet. The training pipeline in `ml/` is complete
+> and tested up to training, and a trained model plugs in without code changes (upload two files to `models/`).
+
 ---
 
 ## 📌 The problem
@@ -65,7 +70,7 @@ can switch at any time with the 📱 / 🖥️ buttons in the header. The choice
 |---|---|
 | ![Website view: weather](docs/screenshots/website-weather.jpg) | ![Website view: dashboard](docs/screenshots/website-farm.jpg) |
 
-> Screenshots were taken in demo mode. Replace them with screenshots from your trained model and your phone
+> Screenshots show demo mode (no trained model yet). After training, replace them with screenshots from your phone
 > (save them in `docs/screenshots/` with the same file names).
 
 ## 📊 Presentation
@@ -77,9 +82,9 @@ can switch at any time with the 📱 / 🖥️ buttons in the header. The choice
 | 1 | Problem | Up to 40% of crops lost to pests and diseases (FAO); 92% of Tamil Nadu farm holdings are small or marginal |
 | 2 | Solution | Snap → Diagnose → Treat → Prevent & save |
 | 3 | Architecture | Flowchart: web app, FastAPI, disease AI, risk engine, optimizer, Open-Meteo, training pipeline |
-| 4 | Features & demo | Screenshots of all five features |
+| 4 | Features & demo | Screenshots of the five core screens, plus voice readout, WhatsApp share, PDF report, offline app and two views |
 | 5 | Tech stack | Frontend, backend, AI/ML, data, external API, DevOps |
-| 6 | Impact | Diagnosis in under 3 seconds, up to 36% less irrigation water (simulated), 7-day early warning |
+| 6 | Impact | Result in under 3 seconds, up to 36% less irrigation water (simulated), 7-day early warning; model status stated honestly |
 | 7 | Future scope | Field-photo fine-tuning, offline Android app, Tamil voice, WhatsApp alerts, IoT |
 
 ## 🏗️ Architecture
@@ -228,7 +233,7 @@ pip install -r requirements-dev.txt
 pytest -q
 ```
 
-**30 automated tests** cover image validation, the classifier (demo mode), the bilingual knowledge base, weather parsing,
+**33 automated tests** cover image validation, the classifier (demo mode), the bilingual knowledge base, weather parsing,
 risk rules, the optimizer, the database, dataset handling and all API endpoints (weather is mocked, so no
 internet is needed).
 
@@ -267,17 +272,19 @@ internet is needed).
 
 Step-by-step guide: **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)**.
 
-* **Hugging Face Spaces (recommended, runs the real model for free):** create a Docker Space, upload the
-  project, done. This README's YAML header already configures it (port 7860).
+* **Hugging Face Spaces:** Docker Spaces now need a paid Hugging Face plan. With one, create a Docker Space and
+  upload the project; this README's YAML header already configures it (port 7860).
 * **Render (free, live demo):** New → Blueprint → select this repo (`render.yaml`). Runs the real model with the
   small TensorFlow Lite runtime once `models/krishimitra_mobilenetv2.tflite` is uploaded.
 * **Any Docker host:** `docker build -t krishimitra . && docker run -p 7860:7860 krishimitra`.
 
 ## ⚠️ Accuracy and limitations
 
-* The model reaches about **96–99% on the PlantVillage test set** (lab photos). Accuracy on real field photos
-  is lower, because PlantVillage images have plain backgrounds and good light. The app reduces the risk with
-  crop selection, a low-confidence "retake photo" message and top-3 predictions. See `ml/README.md`.
+* **The disease model is not trained yet in this submission**, so disease results are simulated and labelled
+  "demo mode". MobileNetV2 transfer learning on PlantVillage typically reaches about 96–99% on held-out
+  PlantVillage images in published work; we will report our own number after training. Accuracy on real field
+  photos is lower, because PlantVillage images have plain backgrounds and good light. The app reduces that risk
+  with crop selection, a low-confidence "retake photo" message and top-3 predictions. See `ml/README.md`.
 * Treatment doses are general guidance. The app always shows a safety note and advises confirming with the
   local Krishi Vigyan Kendra (KVK) or agriculture officer.
 * Savings are estimates with clearly stated assumptions; fertilizer prices change and can be updated in `.env`.
