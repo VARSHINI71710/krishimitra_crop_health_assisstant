@@ -16,9 +16,9 @@ short_description: AI crop health assistant for small farmers in Tamil Nadu
 **detect crop diseases from a leaf photo, get treatment advice in Tamil or English, receive weather-based
 disease alerts, and plan water and fertilizer use**, with every scan and alert tracked on a farm dashboard.
 
-🔗 **Live demo:** `https://<your-hf-username>-krishimitra.hf.space` &nbsp;|&nbsp;
-📊 **Presentation:** `docs/KrishiMitra_Presentation.pptx` &nbsp;|&nbsp;
-🎥 **Demo video:** `<add your YouTube / Drive link>`
+📊 **Presentation:** [KrishiMitra_Presentation.pptx](docs/KrishiMitra_Presentation.pptx) ([download](https://github.com/VARSHINI71710/krishimitra_crop_health_assisstant/raw/main/docs/KrishiMitra_Presentation.pptx)) &nbsp;|&nbsp;
+🧠 **Model training:** [`ml/README.md`](ml/README.md) &nbsp;|&nbsp;
+☁️ **Live demo:** deploying on Hugging Face Spaces ([how](docs/DEPLOYMENT.md))
 
 ---
 
@@ -54,6 +54,20 @@ Designed for farmers: **light theme, big buttons, simple words, one-tap Tamil �
 
 > Screenshots were taken in demo mode. Replace them with screenshots from your trained model and your phone
 > (save them in `docs/screenshots/` with the same file names).
+
+## 📊 Presentation
+
+7-slide pitch deck (PowerPoint, with speaker notes): **[docs/KrishiMitra_Presentation.pptx](docs/KrishiMitra_Presentation.pptx)** · [⬇️ download](https://github.com/VARSHINI71710/krishimitra_crop_health_assisstant/raw/main/docs/KrishiMitra_Presentation.pptx)
+
+| # | Slide | Content |
+|---|---|---|
+| 1 | Problem | Up to 40% of crops lost to pests and diseases (FAO); 92% of Tamil Nadu farm holdings are small or marginal |
+| 2 | Solution | Snap → Diagnose → Treat → Prevent & save |
+| 3 | Architecture | Flowchart: web app, FastAPI, disease AI, risk engine, optimizer, Open-Meteo, training pipeline |
+| 4 | Features & demo | Screenshots of all five features |
+| 5 | Tech stack | Frontend, backend, AI/ML, data, external API, DevOps |
+| 6 | Impact | Diagnosis in under 3 seconds, up to 36% less irrigation water (simulated), 7-day early warning |
+| 7 | Future scope | Field-photo fine-tuning, offline Android app, Tamil voice, WhatsApp alerts, IoT |
 
 ## 🏗️ Architecture
 
@@ -132,7 +146,7 @@ Training details and accuracy: [`ml/README.md`](ml/README.md).
 ## 📁 Project structure
 
 ```
-krishimitra/
+krishimitra_crop_health_assisstant/
 ├── app/                      # FastAPI backend
 │   ├── main.py               # app, error handling, serves the frontend
 │   ├── config.py             # settings from .env
@@ -145,13 +159,22 @@ krishimitra/
 ├── ml/                       # train.py, download_dataset.py, Colab notebook, training guide
 ├── models/                   # trained model goes here
 ├── tests/                    # pytest suite
-├── docs/                     # DEPLOYMENT.md, screenshots, presentation, scripts
+├── docs/                     # KrishiMitra_Presentation.pptx, DEPLOYMENT.md, screenshots, diagrams
 ├── Dockerfile, render.yaml, requirements.txt, .env.example
 ```
 
 ## 🚀 Setup and run (3 commands)
 
 Requirements: **Python 3.10–3.12** (3.11 recommended) and git.
+
+Get the code:
+
+```bash
+git clone https://github.com/VARSHINI71710/krishimitra_crop_health_assisstant.git
+cd krishimitra_crop_health_assisstant
+```
+
+Then run:
 
 ```bash
 pip install -r requirements.txt
@@ -192,7 +215,7 @@ pip install -r requirements-dev.txt
 pytest -q
 ```
 
-Tests cover image validation, the classifier (demo mode), the bilingual knowledge base, weather parsing,
+**30 automated tests** cover image validation, the classifier (demo mode), the bilingual knowledge base, weather parsing,
 risk rules, the optimizer, the database, dataset handling and all API endpoints (weather is mocked, so no
 internet is needed).
 
