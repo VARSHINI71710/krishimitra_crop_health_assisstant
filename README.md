@@ -261,15 +261,6 @@ Step-by-step guide: **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)**.
 * **Weather data:** [Open-Meteo](https://open-meteo.com) (CC BY 4.0)
 * **Crop coefficients:** FAO Irrigation and Drainage Paper 56. Fertilizer recommendations based on TNAU Agritech guidance.
 
-## 👥 Team
-
-| Name | Role |
-|---|---|
-| `<Your name>` | `<e.g. ML model + backend>` |
-| `<Teammate>` | `<e.g. Frontend + presentation>` |
-
-Built for the **Smart Agriculture & Crop Management** hackathon on Unstop.
-
 ## 📄 License
 
 MIT. See [LICENSE](LICENSE). Advice in this app does not replace an agricultural expert.
