@@ -14,7 +14,7 @@ Outputs (in models/ by default, exactly where the app looks for them):
     metrics.json                    test accuracy + per-class precision/recall/F1
     training_history.json           loss/accuracy per epoch
     confusion_matrix.png, training_curves.png   (if matplotlib is installed)
-    krishimitra_mobilenetv2.tflite  (only with --tflite; for a future Android app)
+    krishimitra_mobilenetv2.tflite  small model for free servers (Render) and a future Android app
 
 Training has two phases:
   1. Train only the new classifier head on top of frozen ImageNet weights (fast).
@@ -52,7 +52,9 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--fine-tune-lr", type=float, default=1e-5)
     ap.add_argument("--limit-per-class", type=int, default=None, help="use at most N images per class")
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--tflite", action="store_true", help="also export a TensorFlow Lite model")
+    ap.add_argument("--no-tflite", dest="tflite", action="store_false",
+                    help="skip the TensorFlow Lite export (it is exported by default; Render needs it)")
+    ap.add_argument("--tflite", action="store_true", help=argparse.SUPPRESS)  # kept for old commands
     ap.add_argument("--quick", action="store_true",
                     help="fast smoke test: 60 images/class, 1+1 epochs, 160 px")
     args = ap.parse_args()
@@ -278,7 +280,19 @@ def main() -> None:
         converter.optimizations = [tf.lite.Optimize.DEFAULT]
         tfl = args.output_dir / f"{MODEL_NAME}.tflite"
         tfl.write_bytes(converter.convert())
-        print(f"TFLite model: {tfl} ({tfl.stat().st_size / 1e6:.1f} MB)")
+        # Check the small model gives the same answers as the full one
+        interp = tf.lite.Interpreter(model_path=str(tfl))
+        interp.allocate_tensors()
+        i_idx, o_idx = interp.get_input_details()[0]["index"], interp.get_output_details()[0]["index"]
+        agree = 0
+        sample_np = sample.numpy()
+        full = model(sample, training=False).numpy().argmax(axis=1)
+        for k in range(len(sample_np)):
+            interp.set_tensor(i_idx, sample_np[k:k + 1].astype(np.float32))
+            interp.invoke()
+            agree += int(interp.get_tensor(o_idx).argmax() == full[k])
+        print(f"TFLite model: {tfl} ({tfl.stat().st_size / 1e6:.1f} MB), "
+              f"agrees with full model on {agree}/{len(sample_np)} test images")
 
     print("\n" + "=" * 60)
     print(f"Test accuracy : {acc:.2%}   (top-3: {top3:.2%}, macro F1: {detail['macro_f1']:.3f})")

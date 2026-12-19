@@ -59,6 +59,7 @@ class Settings:
 
     # Model
     model_path: Path = _path("MODEL_PATH", "models/krishimitra_mobilenetv2.keras")
+    tflite_model_path: Path = _path("TFLITE_MODEL_PATH", "models/krishimitra_mobilenetv2.tflite")
     class_names_path: Path = _path("CLASS_NAMES_PATH", "models/class_names.json")
     img_size: int = _int("IMG_SIZE", 224)
     force_demo_mode: bool = _bool("FORCE_DEMO_MODE", False)

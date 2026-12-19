@@ -252,7 +252,8 @@ Step-by-step guide: **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)**.
 
 * **Hugging Face Spaces (recommended, runs the real model for free):** create a Docker Space, upload the
   project, done. This README's YAML header already configures it (port 7860).
-* **Render (backup, demo mode):** New → Blueprint → select this repo (`render.yaml`).
+* **Render (free, live demo):** New → Blueprint → select this repo (`render.yaml`). Runs the real model with the
+  small TensorFlow Lite runtime once `models/krishimitra_mobilenetv2.tflite` is uploaded.
 * **Any Docker host:** `docker build -t krishimitra . && docker run -p 7860:7860 krishimitra`.
 
 ## ⚠️ Accuracy and limitations

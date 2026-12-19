@@ -109,49 +109,109 @@ class DiseaseClassifier:
         self.reason: str = "not loaded yet"
         self.img_size: int = settings.img_size
         self.test_accuracy: float | None = None
+        self.engine: str | None = None          # "keras", "tflite" or None (demo)
         self._lock = threading.Lock()
 
     # .................................................................. load
     def load(self) -> None:
-        """Try to load the trained model; fall back to demo mode on any problem."""
+        """Load the trained model, or fall back to demo mode.
+
+        Two model formats are supported:
+          1. Keras (.keras) with full TensorFlow: used on a laptop or a big server.
+          2. TensorFlow Lite (.tflite) with the small LiteRT runtime: fits in a
+             512 MB free server (e.g. Render). Exported by ml/train.py.
+        The first one that loads is used.
+        """
+        self.engine = None
         if settings.force_demo_mode:
             self._use_demo("FORCE_DEMO_MODE is true")
             return
-        if not settings.model_path.exists():
-            self._use_demo(f"model file not found at {settings.model_path.name} "
-                           "(train it with ml/train.py)")
+        keras_file, tflite_file = settings.model_path, settings.tflite_model_path
+        if not keras_file.exists() and not tflite_file.exists():
+            self._use_demo(f"no model file found ({keras_file.name} or {tflite_file.name}); "
+                           "train it with ml/train.py")
             return
-        try:
-            import tensorflow as tf  # imported lazily: heavy, and optional for demo mode
-        except ImportError:
-            self._use_demo("TensorFlow is not installed")
+
+        problems = []
+        if keras_file.exists():
+            try:
+                self._load_keras(keras_file)
+            except ImportError:
+                problems.append("TensorFlow is not installed (needed for the .keras file)")
+            except Exception as exc:  # corrupt file, version mismatch, ...
+                log.exception("Could not load Keras model")
+                problems.append(f"{keras_file.name} could not be loaded: {exc}")
+        if self.engine is None and tflite_file.exists():
+            try:
+                self._load_tflite(tflite_file)
+            except ImportError:
+                problems.append("no TensorFlow Lite runtime installed (pip install ai-edge-litert)")
+            except Exception as exc:
+                log.exception("Could not load TFLite model")
+                problems.append(f"{tflite_file.name} could not be loaded: {exc}")
+        if self.engine is None:
+            self._use_demo("; ".join(problems))
             return
-        try:
-            self.model = tf.keras.models.load_model(settings.model_path, compile=False)
-            if settings.class_names_path.exists():
-                with settings.class_names_path.open(encoding="utf-8") as f:
-                    self.class_names = json.load(f)
-            n_out = int(self.model.output_shape[-1])
-            if n_out != len(self.class_names):
-                raise ValueError(f"model has {n_out} outputs but {len(self.class_names)} class names")
-            # Use the image size the model was trained with (ignores a wrong IMG_SIZE)
-            in_shape = self.model.input_shape
-            if in_shape[1]:
-                self.img_size = int(in_shape[1])
-            # Warm-up call so the first real request is fast
-            self.model(np.zeros((1, self.img_size, self.img_size, 3), np.float32), training=False)
-            metrics_file = settings.model_path.parent / "metrics.json"
-            if metrics_file.exists():
+
+        metrics_file = settings.model_path.parent / "metrics.json"
+        if metrics_file.exists():
+            try:
                 self.test_accuracy = json.loads(metrics_file.read_text(encoding="utf-8")).get("test_accuracy")
-            self.demo_mode = False
-            self.reason = f"loaded {settings.model_path.name} ({n_out} classes)"
-            log.info("Disease model ready: %s", self.reason)
-        except Exception as exc:  # corrupt file, version mismatch, ...
-            log.exception("Could not load model")
-            self._use_demo(f"model could not be loaded: {exc}")
+            except (ValueError, OSError):
+                self.test_accuracy = None
+        self.demo_mode = False
+        log.info("Disease model ready: %s", self.reason)
+
+    def _read_class_names(self, n_out: int) -> None:
+        if settings.class_names_path.exists():
+            with settings.class_names_path.open(encoding="utf-8") as f:
+                self.class_names = json.load(f)
+        if n_out != len(self.class_names):
+            raise ValueError(f"model has {n_out} outputs but {len(self.class_names)} class names")
+
+    def _load_keras(self, path) -> None:
+        import tensorflow as tf  # imported lazily: heavy, and optional
+        model = tf.keras.models.load_model(path, compile=False)
+        n_out = int(model.output_shape[-1])
+        self._read_class_names(n_out)
+        if model.input_shape[1]:          # use the size the model was trained with
+            self.img_size = int(model.input_shape[1])
+        model(np.zeros((1, self.img_size, self.img_size, 3), np.float32), training=False)  # warm-up
+        self.model, self.engine = model, "keras"
+        self.reason = f"loaded {path.name} with TensorFlow ({n_out} classes)"
+
+    def _load_tflite(self, path) -> None:
+        interpreter_cls = None
+        for module in ("ai_edge_litert.interpreter", "tflite_runtime.interpreter"):
+            try:
+                interpreter_cls = __import__(module, fromlist=["Interpreter"]).Interpreter
+                break
+            except ImportError:
+                continue
+        if interpreter_cls is None:
+            import tensorflow as tf  # raises ImportError if not installed either
+            interpreter_cls = tf.lite.Interpreter
+        interp = interpreter_cls(model_path=str(path))
+        interp.allocate_tensors()
+        inp = interp.get_input_details()[0]
+        out = interp.get_output_details()[0]
+        n_out = int(out["shape"][-1])
+        self._read_class_names(n_out)
+        self.img_size = int(inp["shape"][1])
+        self.model, self.engine = interp, "tflite"
+        self._tfl_in, self._tfl_out = inp["index"], out["index"]
+        self._tfl_dtype = inp["dtype"]
+        self._tflite_run(np.zeros((1, self.img_size, self.img_size, 3), np.float32))  # warm-up
+        self.reason = f"loaded {path.name} with TensorFlow Lite ({n_out} classes)"
+
+    def _tflite_run(self, batch: np.ndarray) -> np.ndarray:
+        self.model.set_tensor(self._tfl_in, batch.astype(self._tfl_dtype))
+        self.model.invoke()
+        return np.array(self.model.get_tensor(self._tfl_out))
 
     def _use_demo(self, reason: str) -> None:
         self.model = None
+        self.engine = None
         self.class_names = knowledge.default_class_names()
         self.demo_mode = True
         self.reason = reason
@@ -185,8 +245,11 @@ class DiseaseClassifier:
     def _model_probs(self, img: Image.Image) -> np.ndarray:
         size = self.img_size
         arr = np.asarray(img.resize((size, size), Image.BILINEAR), dtype=np.float32)
-        with self._lock:  # Keras models are not guaranteed thread-safe
-            out = self.model(arr[np.newaxis, ...], training=False)
+        with self._lock:  # models are not guaranteed thread-safe
+            if self.engine == "tflite":
+                out = self._tflite_run(arr[np.newaxis, ...])
+            else:
+                out = self.model(arr[np.newaxis, ...], training=False)
         probs = np.asarray(out)[0].astype(np.float64)
         # Safety: if the model outputs logits instead of softmax, normalise them
         if probs.min() < 0 or not np.isclose(probs.sum(), 1.0, atol=1e-3):
@@ -233,7 +296,9 @@ class DiseaseClassifier:
             "demo_mode": self.demo_mode,
             "reason": self.reason,
             "num_classes": len(self.class_names),
-            "model_file": settings.model_path.name,
+            "engine": self.engine,
+            "model_file": (settings.tflite_model_path.name if self.engine == "tflite"
+                           else settings.model_path.name),
             "test_accuracy": self.test_accuracy,
         }
 

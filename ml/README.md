@@ -56,13 +56,14 @@ copies are skipped automatically.
 | `--fine-tune-layers` | 40 | how many top layers to unfreeze |
 | `--batch-size` | 32 | lower it (16) if you run out of memory |
 | `--limit-per-class` | all | use fewer images for faster experiments |
-| `--tflite` | off | also export a TensorFlow Lite model for a future Android app |
+| `--no-tflite` | export on | skip the TensorFlow Lite model (Render needs it, so keep it on) |
 
 ## What you get in `models/`
 
 | File | Used by |
 |---|---|
-| `krishimitra_mobilenetv2.keras` | the app (demo mode switches off) |
+| `krishimitra_mobilenetv2.keras` | the app on a laptop with full TensorFlow |
+| `krishimitra_mobilenetv2.tflite` | **the live app on Render** (small TensorFlow Lite runtime). Upload this + `class_names.json` to GitHub's `models/` folder |
 | `class_names.json` | the app (class order) |
 | `metrics.json` | the app shows the test accuracy in `/api/health`; use the numbers in your slides |
 | `training_curves.png`, `confusion_matrix.png` | slides / README |

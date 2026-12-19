@@ -13,3 +13,7 @@ numpy>=1.26
 # tensorflow-cpu is lighter, but has no macOS build, so macOS uses the normal package.
 tensorflow-cpu>=2.16,<3.0 ; sys_platform != "darwin"
 tensorflow>=2.16,<3.0 ; sys_platform == "darwin"
+
+# Small runtime for the .tflite model (about 30 MB instead of ~500 MB).
+# Lets the real model run on Render's free plan. (Windows: not needed, full TF reads .tflite too.)
+ai-edge-litert>=1.0 ; sys_platform == "linux" or sys_platform == "darwin"

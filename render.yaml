@@ -1,11 +1,11 @@
 # Render Blueprint: https://render.com/docs/blueprint-spec
 # Render dashboard -> New -> Blueprint -> choose this GitHub repo.
 #
-# The free plan has only 512 MB RAM, which is not enough for TensorFlow,
-# so this deploys the lightweight image (demo mode for disease detection;
-# weather risk, optimizer and dashboard work fully).
-# For the real AI model, use Hugging Face Spaces (see docs/DEPLOYMENT.md),
-# or a paid Render plan with INSTALL_TF set to "true".
+# The free plan has only 512 MB RAM, which is not enough for full TensorFlow,
+# so this builds the lightweight image. The real AI model still runs:
+# upload models/krishimitra_mobilenetv2.tflite + models/class_names.json
+# (made by ml/train.py) and Render redeploys with the small TensorFlow Lite runtime.
+# Without those files, disease detection runs in clearly labelled demo mode.
 services:
   - type: web
     name: krishimitra

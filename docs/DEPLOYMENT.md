@@ -84,7 +84,16 @@ Upload changed files again (or `git push space main`). The Space rebuilds automa
 
 ---
 
-## Option 2: Render (backup link, demo mode)
+## Option 2: Render (free, used for the live demo)
+
+Live link: **https://krishimitra-w2gy.onrender.com**
+
+**Real AI model on Render:** the free plan cannot run full TensorFlow, so the app uses the small
+TensorFlow Lite model instead. After training, upload `models/krishimitra_mobilenetv2.tflite` and
+`models/class_names.json` (and optionally `metrics.json`) to GitHub (**Add file → Upload files**, into the
+`models` folder). Render redeploys automatically; `/api/health` then shows `"mode": "model"` and
+`"engine": "tflite"`.
+
 
 1. Push your project to GitHub.
 2. Sign up at [render.com](https://render.com) with your GitHub account.
