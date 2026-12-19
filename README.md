@@ -18,7 +18,7 @@ disease alerts, and plan water and fertilizer use**, with every scan and alert t
 
 📊 **Presentation:** [KrishiMitra_Presentation.pptx](docs/KrishiMitra_Presentation.pptx) ([download](https://github.com/VARSHINI71710/krishimitra_crop_health_assisstant/raw/main/docs/KrishiMitra_Presentation.pptx)) &nbsp;|&nbsp;
 🧠 **Model training:** [`ml/README.md`](ml/README.md) &nbsp;|&nbsp;
-☁️ **Live demo:** deploying on Hugging Face Spaces ([how](docs/DEPLOYMENT.md))
+🌐 **Live demo:** **[krishimitra-w2gy.onrender.com](https://krishimitra-w2gy.onrender.com)** (free server: the first visit may take ~1 minute to wake up)
 
 ---
 
