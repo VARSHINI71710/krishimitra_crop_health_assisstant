@@ -105,5 +105,7 @@ def test_app_files_for_install_and_offline(client):
         assert client.get(icon["src"]).status_code == 200
     assert client.get("/sw.js").status_code == 200
     assert client.get("/js/features.js").status_code == 200
-    page = client.get("/").text
+    home = client.get("/")
+    assert home.headers.get("cache-control") == "no-cache"   # browsers always get the newest files
+    page = home.text
     assert 'data-layout="mobile"' in page and 'data-layout="desktop"' in page

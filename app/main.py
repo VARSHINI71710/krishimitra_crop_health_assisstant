@@ -50,6 +50,18 @@ app.add_middleware(
 )
 
 
+# ---- Always serve the newest web app files ----------------------------------------
+# Without this, browsers may reuse old CSS/JS from their cache after a new deploy,
+# which mixes new HTML with old code. "no-cache" makes the browser check with the
+# server first (a quick ETag check, so it stays fast).
+@app.middleware("http")
+async def no_stale_frontend(request: Request, call_next):
+    response = await call_next(request)
+    if not request.url.path.startswith(("/api/", "/uploads/")):
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 # ---- Friendly, consistent error responses: {"detail": "..."} ---------------
 @app.exception_handler(RequestValidationError)
 async def validation_error_handler(_: Request, exc: RequestValidationError):

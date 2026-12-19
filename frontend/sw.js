@@ -1,7 +1,7 @@
 /* KrishiMitra service worker: makes the app installable and usable with weak or no network.
    Strategy: network first (always fresh when online), saved copy when offline.
    Bump CACHE when you want every phone to drop old saved files. */
-const CACHE = 'krishimitra-v1';
+const CACHE = 'krishimitra-v2';
 const APP_SHELL = [
   '/', '/index.html', '/manifest.json',
   '/css/tailwind.css', '/css/styles.css',
