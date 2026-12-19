@@ -1,0 +1,482 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "source_note": "General guidance compiled from standard plant-protection practice (FAO, ICAR and TNAU agritech style recommendations). Doses are typical label doses per litre of water.",
+    "safety": {
+      "en": "Always read the product label before spraying. Wear gloves and a mask, do not spray in strong wind, and respect the waiting period before harvest. For confirmation, contact your nearest Krishi Vigyan Kendra (KVK) or agriculture officer.",
+      "ta": "தெளிப்பதற்கு முன் மருந்தின் லேபிளை கவனமாகப் படிக்கவும். கையுறை, முகக்கவசம் அணியவும்; பலத்த காற்றில் தெளிக்க வேண்டாம்; அறுவடைக்கு முன் உள்ள காத்திருப்பு காலத்தைப் பின்பற்றவும். உறுதிப்படுத்த அருகிலுள்ள வேளாண் அறிவியல் நிலையம் (KVK) அல்லது வேளாண் அலுவலரை அணுகவும்."
+    }
+  },
+
+  "Tomato___Bacterial_spot": {
+    "crop": {"en": "Tomato", "ta": "தக்காளி"},
+    "disease": {"en": "Bacterial spot", "ta": "பாக்டீரியா இலைப்புள்ளி நோய்"},
+    "pathogen": "Xanthomonas spp. (bacteria)",
+    "type": "bacterial",
+    "severity": "medium",
+    "causes": {
+      "en": ["Bacteria carried on infected seed and plant debris", "Spreads by rain splash and overhead watering", "Warm (24-30°C), wet and windy weather"],
+      "ta": ["பாதிக்கப்பட்ட விதை மற்றும் பயிர்க் கழிவுகள் மூலம் பாக்டீரியா பரவுகிறது", "மழைத்துளி தெறிப்பு மற்றும் மேல்நிலைத் தெளிப்புப் பாசனத்தால் பரவும்", "வெப்பமான (24-30°C), ஈரமான, காற்று வீசும் காலநிலை"]
+    },
+    "symptoms": {
+      "en": ["Small, dark, water-soaked spots on leaves", "Spots turn brown with a yellow ring around them", "Raised, rough scabby spots on fruits"],
+      "ta": ["இலைகளில் சிறிய, கருமையான, நீர்க்கோர்த்த புள்ளிகள்", "புள்ளிகள் பழுப்பாக மாறி சுற்றிலும் மஞ்சள் வளையம் தோன்றும்", "காய்களில் உயர்ந்த, சொரசொரப்பான பொருக்குப் புள்ளிகள்"]
+    },
+    "organic": {
+      "en": ["Remove and burn badly affected leaves", "Spray Pseudomonas fluorescens 10 g per litre of water", "Treat seeds in hot water (50°C for 25 minutes) before sowing"],
+      "ta": ["அதிகம் பாதிக்கப்பட்ட இலைகளை அகற்றி எரிக்கவும்", "சூடோமோனாஸ் ஃப்ளூரசன்ஸ் 1 லிட்டர் தண்ணீருக்கு 10 கிராம் கலந்து தெளிக்கவும்", "விதைப்பதற்கு முன் விதைகளை வெந்நீரில் (50°C, 25 நிமிடம்) நேர்த்தி செய்யவும்"]
+    },
+    "chemical": {
+      "en": ["Copper oxychloride 50 WP: 3 g per litre of water", "Or copper hydroxide 77 WP: 2 g per litre", "Repeat every 10-12 days while the weather stays wet"],
+      "ta": ["காப்பர் ஆக்ஸிகுளோரைடு 50 WP: 1 லிட்டர் தண்ணீருக்கு 3 கிராம்", "அல்லது காப்பர் ஹைட்ராக்சைடு 77 WP: 1 லிட்டருக்கு 2 கிராம்", "ஈரமான காலநிலை நீடிக்கும் வரை 10-12 நாட்களுக்கு ஒருமுறை தெளிக்கவும்"]
+    },
+    "prevention": {
+      "en": ["Use certified, disease-free seed", "Use drip irrigation instead of overhead watering", "Rotate with non-solanaceous crops (e.g. maize, pulses) for 2 years"],
+      "ta": ["சான்று பெற்ற, நோயற்ற விதைகளைப் பயன்படுத்தவும்", "மேல்நிலைத் தெளிப்புக்குப் பதிலாக சொட்டு நீர்ப் பாசனம் பயன்படுத்தவும்", "2 ஆண்டுகள் மக்காச்சோளம், பயறு வகைகள் போன்ற பிற பயிர்களுடன் பயிர் சுழற்சி செய்யவும்"]
+    }
+  },
+
+  "Tomato___Early_blight": {
+    "crop": {"en": "Tomato", "ta": "தக்காளி"},
+    "disease": {"en": "Early blight", "ta": "முன் கருகல் நோய்"},
+    "pathogen": "Alternaria solani (fungus)",
+    "type": "fungal",
+    "severity": "medium",
+    "causes": {
+      "en": ["Fungus survives in soil and old crop debris", "Warm (24-29°C) and humid weather with dew", "Weak plants due to poor nutrition"],
+      "ta": ["பூஞ்சை மண்ணிலும் பழைய பயிர்க் கழிவுகளிலும் வாழ்கிறது", "வெப்பமான (24-29°C), ஈரப்பதம் மற்றும் பனி அதிகமான காலநிலை", "சத்துக் குறைபாட்டால் பலவீனமான செடிகள்"]
+    },
+    "symptoms": {
+      "en": ["Brown spots with rings (like a target) on older, lower leaves", "Yellowing around spots, then leaves dry and fall", "Dark sunken patches near the fruit stem"],
+      "ta": ["முதிர்ந்த அடி இலைகளில் வளையங்களுடன் கூடிய பழுப்புப் புள்ளிகள்", "புள்ளிகளைச் சுற்றி மஞ்சளாகி, இலைகள் காய்ந்து உதிரும்", "காம்பு அருகே காய்களில் கருமையான குழிந்த பகுதிகள்"]
+    },
+    "organic": {
+      "en": ["Pick off and destroy infected lower leaves", "Spray Trichoderma viride or Pseudomonas fluorescens 10 g per litre", "Spray neem oil 3 ml per litre (with a little soap) every 7-10 days"],
+      "ta": ["பாதிக்கப்பட்ட அடி இலைகளைப் பறித்து அழிக்கவும்", "டிரைக்கோடெர்மா விரிடி அல்லது சூடோமோனாஸ் 1 லிட்டருக்கு 10 கிராம் தெளிக்கவும்", "வேப்ப எண்ணெய் 1 லிட்டருக்கு 3 மி.லி (சிறிது சோப்புடன்) 7-10 நாட்களுக்கு ஒருமுறை தெளிக்கவும்"]
+    },
+    "chemical": {
+      "en": ["Mancozeb 75 WP: 2 g per litre of water", "Or chlorothalonil 75 WP: 2 g per litre", "If it spreads, use azoxystrobin 23 SC: 1 ml per litre; repeat after 10-15 days"],
+      "ta": ["மேன்கோசெப் 75 WP: 1 லிட்டர் தண்ணீருக்கு 2 கிராம்", "அல்லது குளோரோதலோனில் 75 WP: 1 லிட்டருக்கு 2 கிராம்", "பரவினால் அசாக்ஸிஸ்ட்ரோபின் 23 SC: 1 லிட்டருக்கு 1 மி.லி; 10-15 நாட்கள் கழித்து மீண்டும் தெளிக்கவும்"]
+    },
+    "prevention": {
+      "en": ["Stake plants and remove leaves touching the soil", "Mulch the soil and avoid wetting leaves", "Give balanced fertilizer; rotate crops every season"],
+      "ta": ["செடிகளுக்குக் குச்சி ஊன்றி, மண்ணைத் தொடும் இலைகளை அகற்றவும்", "மண்ணுக்கு மூடாக்கு இட்டு, இலைகள் நனையாமல் பாசனம் செய்யவும்", "சமச்சீர் உரம் இடவும்; ஒவ்வொரு பருவமும் பயிர் சுழற்சி செய்யவும்"]
+    }
+  },
+
+  "Tomato___Late_blight": {
+    "crop": {"en": "Tomato", "ta": "தக்காளி"},
+    "disease": {"en": "Late blight", "ta": "பின் கருகல் நோய்"},
+    "pathogen": "Phytophthora infestans (water mould)",
+    "type": "fungal",
+    "severity": "high",
+    "causes": {
+      "en": ["Cool (10-25°C), cloudy and rainy weather", "Very high humidity (above 90%) for many hours", "Spores spread quickly by wind and rain"],
+      "ta": ["குளிர்ந்த (10-25°C), மேகமூட்டம் மற்றும் மழைக் காலநிலை", "பல மணி நேரம் மிக அதிக ஈரப்பதம் (90%-க்கு மேல்)", "வித்துகள் காற்று, மழை மூலம் வேகமாகப் பரவும்"]
+    },
+    "symptoms": {
+      "en": ["Large, pale green to dark brown wet patches on leaves", "White cottony growth under leaves in the morning", "Greasy brown patches on fruits; plants can collapse in days"],
+      "ta": ["இலைகளில் பெரிய, வெளிர் பச்சை முதல் கரும்பழுப்பு ஈரத் திட்டுகள்", "காலையில் இலையின் அடிப்பகுதியில் வெண்மையான பஞ்சு போன்ற வளர்ச்சி", "காய்களில் எண்ணெய்ப் பசை போன்ற பழுப்புத் திட்டுகள்; சில நாட்களில் செடி சாயலாம்"]
+    },
+    "organic": {
+      "en": ["Uproot and destroy infected plants immediately (do not compost)", "Spray 1% Bordeaux mixture as protection", "Spray Pseudomonas fluorescens 10 g per litre on healthy plants nearby"],
+      "ta": ["பாதிக்கப்பட்ட செடிகளை உடனே பிடுங்கி அழிக்கவும் (உரக்குழியில் போட வேண்டாம்)", "பாதுகாப்பிற்காக 1% போர்டோ கலவை தெளிக்கவும்", "அருகிலுள்ள ஆரோக்கியமான செடிகளுக்கு சூடோமோனாஸ் 1 லிட்டருக்கு 10 கிராம் தெளிக்கவும்"]
+    },
+    "chemical": {
+      "en": ["Before disease (when weather is risky): mancozeb 75 WP 2.5 g per litre", "After symptoms: metalaxyl 8% + mancozeb 64% WP, 2.5 g per litre", "Or cymoxanil 8% + mancozeb 64% WP, 3 g per litre; repeat after 7-10 days"],
+      "ta": ["நோய் வருவதற்கு முன் (ஆபத்தான காலநிலையில்): மேன்கோசெப் 75 WP 1 லிட்டருக்கு 2.5 கிராம்", "அறிகுறி தெரிந்த பின்: மெட்டலாக்சில் 8% + மேன்கோசெப் 64% WP, 1 லிட்டருக்கு 2.5 கிராம்", "அல்லது சைமோக்சானில் 8% + மேன்கோசெப் 64% WP, 1 லிட்டருக்கு 3 கிராம்; 7-10 நாட்களில் மீண்டும் தெளிக்கவும்"]
+    },
+    "prevention": {
+      "en": ["Watch KrishiMitra weather alerts and spray before rainy, cool spells", "Keep wide spacing for airflow; avoid evening irrigation", "Do not grow tomato next to potato"],
+      "ta": ["கிருஷிமித்ரா வானிலை எச்சரிக்கைகளைப் பார்த்து, குளிர்ந்த மழைக் காலத்திற்கு முன்பே தெளிக்கவும்", "காற்றோட்டத்திற்கு அதிக இடைவெளி விடவும்; மாலையில் பாசனம் தவிர்க்கவும்", "உருளைக்கிழங்கு அருகே தக்காளி பயிரிட வேண்டாம்"]
+    }
+  },
+
+  "Tomato___Leaf_Mold": {
+    "crop": {"en": "Tomato", "ta": "தக்காளி"},
+    "disease": {"en": "Leaf mould", "ta": "இலைப் பூசண நோய்"},
+    "pathogen": "Passalora fulva (fungus)",
+    "type": "fungal",
+    "severity": "medium",
+    "causes": {
+      "en": ["Humidity above 85% for long periods", "Poor air movement (dense planting, polyhouses)", "Fungus survives on old plant debris"],
+      "ta": ["நீண்ட நேரம் 85%-க்கு மேல் ஈரப்பதம்", "காற்றோட்டம் குறைவு (நெருக்கமான நடவு, பசுமைக்குடில்)", "பழைய பயிர்க் கழிவுகளில் பூஞ்சை வாழ்கிறது"]
+    },
+    "symptoms": {
+      "en": ["Pale yellow patches on the upper leaf surface", "Olive-green to brown velvety mould under the leaf", "Leaves curl, dry and drop"],
+      "ta": ["இலையின் மேற்பரப்பில் வெளிர் மஞ்சள் திட்டுகள்", "இலையின் அடியில் ஆலிவ் பச்சை முதல் பழுப்பு நிற வெல்வெட் போன்ற பூசணம்", "இலைகள் சுருண்டு, காய்ந்து உதிரும்"]
+    },
+    "organic": {
+      "en": ["Remove affected leaves and improve airflow by pruning", "Spray Bacillus subtilis or Trichoderma 10 g per litre", "Water at the base, only in the morning"],
+      "ta": ["பாதிக்கப்பட்ட இலைகளை அகற்றி, கவாத்து செய்து காற்றோட்டத்தை அதிகரிக்கவும்", "பேசில்லஸ் சப்டிலிஸ் அல்லது டிரைக்கோடெர்மா 1 லிட்டருக்கு 10 கிராம் தெளிக்கவும்", "காலையில் மட்டும், செடியின் அடியில் பாசனம் செய்யவும்"]
+    },
+    "chemical": {
+      "en": ["Chlorothalonil 75 WP: 2 g per litre of water", "Or difenoconazole 25 EC: 0.5 ml per litre", "Repeat after 10-14 days if needed"],
+      "ta": ["குளோரோதலோனில் 75 WP: 1 லிட்டர் தண்ணீருக்கு 2 கிராம்", "அல்லது டைஃபெனோகோனசோல் 25 EC: 1 லிட்டருக்கு 0.5 மி.லி", "தேவைப்பட்டால் 10-14 நாட்களில் மீண்டும் தெளிக்கவும்"]
+    },
+    "prevention": {
+      "en": ["Keep proper spacing and open polyhouse sides during the day", "Remove crop debris after harvest", "Use tolerant varieties where available"],
+      "ta": ["சரியான இடைவெளி விடவும்; பகலில் பசுமைக்குடிலின் பக்கங்களைத் திறந்து வைக்கவும்", "அறுவடைக்குப் பின் பயிர்க் கழிவுகளை அகற்றவும்", "கிடைத்தால் தாங்கும் திறன் கொண்ட ரகங்களைப் பயன்படுத்தவும்"]
+    }
+  },
+
+  "Tomato___Septoria_leaf_spot": {
+    "crop": {"en": "Tomato", "ta": "தக்காளி"},
+    "disease": {"en": "Septoria leaf spot", "ta": "செப்டோரியா இலைப்புள்ளி நோய்"},
+    "pathogen": "Septoria lycopersici (fungus)",
+    "type": "fungal",
+    "severity": "medium",
+    "causes": {
+      "en": ["Long wet periods and rain splash", "Fungus survives on debris and weeds like nightshade", "Moderate temperatures (20-25°C)"],
+      "ta": ["நீண்ட ஈரமான காலம் மற்றும் மழைத்துளி தெறிப்பு", "கழிவுகள் மற்றும் மணத்தக்காளி போன்ற களைகளில் பூஞ்சை வாழும்", "மிதமான வெப்பநிலை (20-25°C)"]
+    },
+    "symptoms": {
+      "en": ["Many small round spots with dark edges and grey centres", "Tiny black dots inside the spots", "Starts on lower leaves and moves upward"],
+      "ta": ["கருமையான ஓரமும் சாம்பல் நிற நடுப்பகுதியும் கொண்ட பல சிறிய வட்டப் புள்ளிகள்", "புள்ளிகளுக்குள் சிறிய கருப்புப் புள்ளிகள்", "அடி இலைகளில் தொடங்கி மேல்நோக்கிப் பரவும்"]
+    },
+    "organic": {
+      "en": ["Remove spotted lower leaves", "Mulch to stop soil splashing onto leaves", "Spray 1% Bordeaux mixture or Pseudomonas 10 g per litre"],
+      "ta": ["புள்ளிகள் உள்ள அடி இலைகளை அகற்றவும்", "மண் இலைகளில் தெறிக்காமல் இருக்க மூடாக்கு இடவும்", "1% போர்டோ கலவை அல்லது சூடோமோனாஸ் 1 லிட்டருக்கு 10 கிராம் தெளிக்கவும்"]
+    },
+    "chemical": {
+      "en": ["Mancozeb 75 WP: 2 g per litre of water", "Or chlorothalonil 75 WP: 2 g per litre", "Repeat every 7-10 days during wet weather"],
+      "ta": ["மேன்கோசெப் 75 WP: 1 லிட்டர் தண்ணீருக்கு 2 கிராம்", "அல்லது குளோரோதலோனில் 75 WP: 1 லிட்டருக்கு 2 கிராம்", "ஈரமான காலத்தில் 7-10 நாட்களுக்கு ஒருமுறை தெளிக்கவும்"]
+    },
+    "prevention": {
+      "en": ["Remove weeds around the field", "Do not work in the field when plants are wet", "Rotate crops for at least 1-2 years"],
+      "ta": ["வயலைச் சுற்றியுள்ள களைகளை அகற்றவும்", "செடிகள் ஈரமாக இருக்கும்போது வயலில் வேலை செய்ய வேண்டாம்", "குறைந்தது 1-2 ஆண்டுகள் பயிர் சுழற்சி செய்யவும்"]
+    }
+  },
+
+  "Tomato___Spider_mites Two-spotted_spider_mite": {
+    "crop": {"en": "Tomato", "ta": "தக்காளி"},
+    "disease": {"en": "Spider mites (pest)", "ta": "சிலந்திப் பேன் தாக்குதல்"},
+    "pathogen": "Tetranychus urticae (mite)",
+    "type": "pest",
+    "severity": "medium",
+    "causes": {
+      "en": ["Hot, dry and dusty weather", "Water stress in plants", "Overuse of strong insecticides that kill natural enemies"],
+      "ta": ["வெப்பமான, வறண்ட, தூசி நிறைந்த காலநிலை", "செடிகளுக்குத் தண்ணீர்ப் பற்றாக்குறை", "இயற்கை எதிரிகளைக் கொல்லும் கடும் பூச்சிக்கொல்லிகளின் அதிக பயன்பாடு"]
+    },
+    "symptoms": {
+      "en": ["Tiny yellow or white dots (stippling) on leaves", "Fine webbing under leaves", "Leaves turn bronze, dry and fall"],
+      "ta": ["இலைகளில் சிறிய மஞ்சள் அல்லது வெள்ளைப் புள்ளிகள்", "இலைகளின் அடியில் மெல்லிய வலைப்பின்னல்", "இலைகள் வெண்கல நிறமாகி, காய்ந்து உதிரும்"]
+    },
+    "organic": {
+      "en": ["Spray a strong jet of water under the leaves", "Spray neem oil 3 ml per litre or neem seed kernel extract (NSKE) 5%", "Encourage predatory mites and ladybird beetles"],
+      "ta": ["இலைகளின் அடியில் வேகமாகத் தண்ணீர் பீய்ச்சவும்", "வேப்ப எண்ணெய் 1 லிட்டருக்கு 3 மி.லி அல்லது வேப்பங்கொட்டைச் சாறு 5% தெளிக்கவும்", "இரை விழுங்கும் சிலந்திகள், பொறிவண்டுகளை ஊக்குவிக்கவும்"]
+    },
+    "chemical": {
+      "en": ["Wettable sulphur 80 WP: 3 g per litre of water", "Or propargite 57 EC: 2 ml per litre", "Spray under the leaves; change the product for the next spray"],
+      "ta": ["நனையும் கந்தகம் 80 WP: 1 லிட்டர் தண்ணீருக்கு 3 கிராம்", "அல்லது புரோபர்கைட் 57 EC: 1 லிட்டருக்கு 2 மி.லி", "இலைகளின் அடியில் தெளிக்கவும்; அடுத்த முறை வேறு மருந்தைப் பயன்படுத்தவும்"]
+    },
+    "prevention": {
+      "en": ["Irrigate regularly; avoid water stress in summer", "Keep the field free of weeds", "Check the underside of leaves every week"],
+      "ta": ["முறையாகப் பாசனம் செய்யவும்; கோடையில் தண்ணீர்ப் பற்றாக்குறையைத் தவிர்க்கவும்", "வயலில் களைகள் இல்லாமல் வைக்கவும்", "ஒவ்வொரு வாரமும் இலைகளின் அடிப்பகுதியைச் சரிபார்க்கவும்"]
+    }
+  },
+
+  "Tomato___Target_Spot": {
+    "crop": {"en": "Tomato", "ta": "தக்காளி"},
+    "disease": {"en": "Target spot", "ta": "இலக்குப் புள்ளி நோய்"},
+    "pathogen": "Corynespora cassiicola (fungus)",
+    "type": "fungal",
+    "severity": "medium",
+    "causes": {
+      "en": ["Warm (20-30°C) and very humid weather", "Long leaf wetness from dew or rain", "Fungus survives on crop debris"],
+      "ta": ["வெப்பமான (20-30°C), மிக ஈரப்பதமான காலநிலை", "பனி அல்லது மழையால் இலைகள் நீண்ட நேரம் ஈரமாக இருப்பது", "பயிர்க் கழிவுகளில் பூஞ்சை வாழும்"]
+    },
+    "symptoms": {
+      "en": ["Brown spots with light centres and rings", "Spots join and leaves dry", "Small sunken spots on fruits"],
+      "ta": ["வெளிர் நடுப்பகுதியும் வளையங்களும் கொண்ட பழுப்புப் புள்ளிகள்", "புள்ளிகள் இணைந்து இலைகள் காய்ந்துவிடும்", "காய்களில் சிறிய குழிந்த புள்ளிகள்"]
+    },
+    "organic": {
+      "en": ["Remove and destroy affected leaves", "Prune lower branches for airflow", "Spray Bacillus subtilis 10 g per litre"],
+      "ta": ["பாதிக்கப்பட்ட இலைகளை அகற்றி அழிக்கவும்", "காற்றோட்டத்திற்கு அடிக்கிளைகளைக் கவாத்து செய்யவும்", "பேசில்லஸ் சப்டிலிஸ் 1 லிட்டருக்கு 10 கிராம் தெளிக்கவும்"]
+    },
+    "chemical": {
+      "en": ["Chlorothalonil 75 WP: 2 g per litre of water", "Or azoxystrobin 23 SC: 1 ml per litre", "Alternate products; repeat after 10-14 days"],
+      "ta": ["குளோரோதலோனில் 75 WP: 1 லிட்டர் தண்ணீருக்கு 2 கிராம்", "அல்லது அசாக்ஸிஸ்ட்ரோபின் 23 SC: 1 லிட்டருக்கு 1 மி.லி", "மருந்துகளை மாற்றி மாற்றிப் பயன்படுத்தவும்; 10-14 நாட்களில் மீண்டும் தெளிக்கவும்"]
+    },
+    "prevention": {
+      "en": ["Clean up and destroy debris after harvest", "Avoid overhead irrigation", "Rotate crops"],
+      "ta": ["அறுவடைக்குப் பின் கழிவுகளைச் சுத்தம் செய்து அழிக்கவும்", "மேல்நிலைத் தெளிப்புப் பாசனத்தைத் தவிர்க்கவும்", "பயிர் சுழற்சி செய்யவும்"]
+    }
+  },
+
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+    "crop": {"en": "Tomato", "ta": "தக்காளி"},
+    "disease": {"en": "Yellow leaf curl virus", "ta": "இலைச்சுருள் நச்சுயிரி (வைரஸ்) நோய்"},
+    "pathogen": "TYLCV (virus spread by whitefly)",
+    "type": "viral",
+    "severity": "high",
+    "causes": {
+      "en": ["Virus spread by whiteflies", "Hot, dry season with many whiteflies", "Infected seedlings and weeds near the field"],
+      "ta": ["வெள்ளை ஈக்கள் மூலம் வைரஸ் பரவுகிறது", "வெள்ளை ஈக்கள் அதிகமுள்ள வெப்பமான, வறண்ட பருவம்", "பாதிக்கப்பட்ட நாற்றுகள் மற்றும் வயல் அருகே உள்ள களைகள்"]
+    },
+    "symptoms": {
+      "en": ["Leaves curl upward and become small", "Yellow leaf edges", "Plants stay short; flowers drop and few fruits form"],
+      "ta": ["இலைகள் மேல்நோக்கிச் சுருண்டு சிறியதாகும்", "இலை ஓரங்கள் மஞ்சளாகும்", "செடிகள் குட்டையாக இருக்கும்; பூக்கள் உதிர்ந்து காய்கள் குறையும்"]
+    },
+    "organic": {
+      "en": ["There is no cure: uproot and destroy infected plants early", "Place yellow sticky traps (about 5 per acre) to catch whiteflies", "Spray neem oil 3 ml per litre or NSKE 5% against whiteflies"],
+      "ta": ["இதற்கு மருந்து இல்லை: பாதிக்கப்பட்ட செடிகளை ஆரம்பத்திலேயே பிடுங்கி அழிக்கவும்", "வெள்ளை ஈக்களைப் பிடிக்க மஞ்சள் ஒட்டும் பொறிகள் (ஏக்கருக்கு சுமார் 5) வைக்கவும்", "வெள்ளை ஈக்களுக்கு எதிராக வேப்ப எண்ணெய் 1 லிட்டருக்கு 3 மி.லி அல்லது வேப்பங்கொட்டைச் சாறு 5% தெளிக்கவும்"]
+    },
+    "chemical": {
+      "en": ["Chemicals cannot cure the virus; they only control whiteflies", "Thiamethoxam 25 WG: 0.3 g per litre, or imidacloprid 17.8 SL: 0.3 ml per litre", "Rotate insecticides to avoid resistance"],
+      "ta": ["மருந்துகள் வைரஸைக் குணப்படுத்தாது; வெள்ளை ஈக்களை மட்டுமே கட்டுப்படுத்தும்", "தயாமெத்தாக்சாம் 25 WG: 1 லிட்டருக்கு 0.3 கிராம், அல்லது இமிடாகுளோப்ரிட் 17.8 SL: 1 லிட்டருக்கு 0.3 மி.லி", "எதிர்ப்புத் திறன் வராமல் இருக்க பூச்சிக்கொல்லிகளை மாற்றிப் பயன்படுத்தவும்"]
+    },
+    "prevention": {
+      "en": ["Grow seedlings under insect-proof net (40-50 mesh)", "Use virus-tolerant hybrids", "Plant 2-3 rows of maize around the field as a barrier"],
+      "ta": ["பூச்சி புகா வலைக்குள் (40-50 மெஷ்) நாற்றுகளை வளர்க்கவும்", "வைரஸ் தாங்கும் வீரிய ஒட்டு ரகங்களைப் பயன்படுத்தவும்", "தடுப்புப் பயிராக வயலைச் சுற்றி 2-3 வரிசை மக்காச்சோளம் நடவும்"]
+    }
+  },
+
+  "Tomato___Tomato_mosaic_virus": {
+    "crop": {"en": "Tomato", "ta": "தக்காளி"},
+    "disease": {"en": "Mosaic virus", "ta": "தேமல் நச்சுயிரி (வைரஸ்) நோய்"},
+    "pathogen": "ToMV (virus)",
+    "type": "viral",
+    "severity": "high",
+    "causes": {
+      "en": ["Spreads by touch: hands, tools and clothes", "Infected seed and plant debris", "Tobacco use while handling plants"],
+      "ta": ["தொடுதல் மூலம் பரவும்: கைகள், கருவிகள், உடைகள்", "பாதிக்கப்பட்ட விதை மற்றும் பயிர்க் கழிவுகள்", "செடிகளைக் கையாளும்போது புகையிலைப் பயன்பாடு"]
+    },
+    "symptoms": {
+      "en": ["Light and dark green patches (mosaic) on leaves", "Leaves become narrow or twisted", "Plants are stunted; fruits ripen unevenly"],
+      "ta": ["இலைகளில் வெளிர் மற்றும் அடர் பச்சைத் திட்டுகள் (தேமல்)", "இலைகள் குறுகி அல்லது முறுக்கிக் காணப்படும்", "செடி வளர்ச்சி குன்றும்; காய்கள் சீராகப் பழுக்காது"]
+    },
+    "organic": {
+      "en": ["There is no cure: remove and destroy infected plants", "Wash hands with soap before touching plants", "Dip tools in milk or soap water between plants"],
+      "ta": ["இதற்கு மருந்து இல்லை: பாதிக்கப்பட்ட செடிகளை அகற்றி அழிக்கவும்", "செடிகளைத் தொடும் முன் சோப்பால் கைகளைக் கழுவவும்", "ஒவ்வொரு செடிக்கும் இடையில் கருவிகளைப் பால் அல்லது சோப்புத் தண்ணீரில் நனைக்கவும்"]
+    },
+    "chemical": {
+      "en": ["No chemical can cure a virus", "Disinfect tools in household bleach solution (1 part bleach to 9 parts water)", "Do not spray fungicides for this problem; it wastes money"],
+      "ta": ["எந்த மருந்தும் வைரஸைக் குணப்படுத்தாது", "கருவிகளை ப்ளீச் கரைசலில் (1 பங்கு ப்ளீச், 9 பங்கு தண்ணீர்) சுத்தம் செய்யவும்", "இதற்கு பூஞ்சைக்கொல்லி தெளிக்க வேண்டாம்; பணம் வீணாகும்"]
+    },
+    "prevention": {
+      "en": ["Buy certified seed from a trusted source", "Do not smoke or chew tobacco in the field", "Use resistant varieties"],
+      "ta": ["நம்பகமான இடத்தில் சான்று பெற்ற விதைகளை வாங்கவும்", "வயலில் புகைபிடிக்கவோ புகையிலை மெல்லவோ வேண்டாம்", "எதிர்ப்புத் திறன் கொண்ட ரகங்களைப் பயன்படுத்தவும்"]
+    }
+  },
+
+  "Tomato___healthy": {
+    "crop": {"en": "Tomato", "ta": "தக்காளி"},
+    "disease": {"en": "Healthy", "ta": "ஆரோக்கியமானது"},
+    "pathogen": "-",
+    "type": "healthy",
+    "severity": "none",
+    "causes": {"en": ["No disease found in this leaf"], "ta": ["இந்த இலையில் நோய் எதுவும் காணப்படவில்லை"]},
+    "symptoms": {"en": ["Even green colour, no spots or curling"], "ta": ["சீரான பச்சை நிறம், புள்ளிகளோ சுருளோ இல்லை"]},
+    "organic": {"en": ["Keep applying compost or farmyard manure", "Neem oil spray (3 ml per litre) every 15 days is a good protective habit"], "ta": ["மட்கிய உரம் அல்லது தொழுஉரம் தொடர்ந்து இடவும்", "15 நாட்களுக்கு ஒருமுறை வேப்ப எண்ணெய் (1 லிட்டருக்கு 3 மி.லி) தெளிப்பது நல்ல பாதுகாப்பு"]},
+    "chemical": {"en": ["No chemical spray needed now"], "ta": ["இப்போது எந்த ரசாயனத் தெளிப்பும் தேவையில்லை"]},
+    "prevention": {"en": ["Scan a few leaves every week", "Check KrishiMitra weather risk before rainy days"], "ta": ["ஒவ்வொரு வாரமும் சில இலைகளை ஸ்கேன் செய்யவும்", "மழை நாட்களுக்கு முன் கிருஷிமித்ரா வானிலை அபாயத்தைச் சரிபார்க்கவும்"]}
+  },
+
+  "Potato___Early_blight": {
+    "crop": {"en": "Potato", "ta": "உருளைக்கிழங்கு"},
+    "disease": {"en": "Early blight", "ta": "முன் கருகல் நோய்"},
+    "pathogen": "Alternaria solani (fungus)",
+    "type": "fungal",
+    "severity": "medium",
+    "causes": {
+      "en": ["Warm, humid weather with alternate wet and dry days", "Old or nutrient-stressed plants", "Fungus survives in soil and debris"],
+      "ta": ["ஈரமும் வறட்சியும் மாறி மாறி வரும் வெப்பமான, ஈரப்பதமான காலநிலை", "முதிர்ந்த அல்லது சத்துக் குறைபாடுள்ள செடிகள்", "மண்ணிலும் கழிவுகளிலும் பூஞ்சை வாழும்"]
+    },
+    "symptoms": {
+      "en": ["Dark brown spots with rings on older leaves", "Yellowing and early drying of leaves", "Dark, dry, sunken patches on tubers"],
+      "ta": ["முதிர்ந்த இலைகளில் வளையங்களுடன் கூடிய கரும்பழுப்புப் புள்ளிகள்", "இலைகள் மஞ்சளாகி முன்கூட்டியே காய்ந்துவிடும்", "கிழங்குகளில் கருமையான, காய்ந்த, குழிந்த பகுதிகள்"]
+    },
+    "organic": {
+      "en": ["Remove infected leaves", "Spray Trichoderma or Pseudomonas 10 g per litre", "Apply well-rotted farmyard manure for strong plants"],
+      "ta": ["பாதிக்கப்பட்ட இலைகளை அகற்றவும்", "டிரைக்கோடெர்மா அல்லது சூடோமோனாஸ் 1 லிட்டருக்கு 10 கிராம் தெளிக்கவும்", "செடிகள் வலுவாக இருக்க நன்கு மட்கிய தொழுஉரம் இடவும்"]
+    },
+    "chemical": {
+      "en": ["Mancozeb 75 WP: 2.5 g per litre of water", "Or chlorothalonil 75 WP: 2 g per litre", "Repeat every 10-15 days"],
+      "ta": ["மேன்கோசெப் 75 WP: 1 லிட்டர் தண்ணீருக்கு 2.5 கிராம்", "அல்லது குளோரோதலோனில் 75 WP: 1 லிட்டருக்கு 2 கிராம்", "10-15 நாட்களுக்கு ஒருமுறை தெளிக்கவும்"]
+    },
+    "prevention": {
+      "en": ["Use healthy, certified seed tubers", "Give balanced nitrogen and potash", "Rotate with non-solanaceous crops"],
+      "ta": ["ஆரோக்கியமான, சான்று பெற்ற விதைக் கிழங்குகளைப் பயன்படுத்தவும்", "தழைச்சத்தும் சாம்பல் சத்தும் சமச்சீராக இடவும்", "பிற பயிர்களுடன் பயிர் சுழற்சி செய்யவும்"]
+    }
+  },
+
+  "Potato___Late_blight": {
+    "crop": {"en": "Potato", "ta": "உருளைக்கிழங்கு"},
+    "disease": {"en": "Late blight", "ta": "பின் கருகல் நோய்"},
+    "pathogen": "Phytophthora infestans (water mould)",
+    "type": "fungal",
+    "severity": "high",
+    "causes": {
+      "en": ["Cool (10-22°C), foggy and rainy weather (common in the Nilgiris)", "Humidity above 90% for long hours", "Infected seed tubers and nearby infected fields"],
+      "ta": ["குளிர்ந்த (10-22°C), மூடுபனி, மழைக் காலநிலை (நீலகிரியில் அதிகம்)", "நீண்ட நேரம் 90%-க்கு மேல் ஈரப்பதம்", "பாதிக்கப்பட்ட விதைக் கிழங்குகள் மற்றும் அருகிலுள்ள பாதிக்கப்பட்ட வயல்கள்"]
+    },
+    "symptoms": {
+      "en": ["Water-soaked patches that turn dark brown or black", "White mould under the leaves in humid mornings", "Reddish-brown rot inside tubers"],
+      "ta": ["நீர்க்கோர்த்த திட்டுகள் கரும்பழுப்பு அல்லது கருப்பாக மாறும்", "ஈரமான காலை வேளையில் இலைகளின் அடியில் வெண்மையான பூசணம்", "கிழங்குகளுக்குள் சிவப்பு கலந்த பழுப்பு அழுகல்"]
+    },
+    "organic": {
+      "en": ["Destroy infected plants and volunteer potatoes", "Spray 1% Bordeaux mixture as protection", "Earth up the rows well to protect tubers"],
+      "ta": ["பாதிக்கப்பட்ட செடிகளையும் தானாக முளைத்த உருளைச் செடிகளையும் அழிக்கவும்", "பாதுகாப்பிற்காக 1% போர்டோ கலவை தெளிக்கவும்", "கிழங்குகளைப் பாதுகாக்க வரிசைகளுக்கு நன்கு மண் அணைக்கவும்"]
+    },
+    "chemical": {
+      "en": ["Before disease (risky weather): mancozeb 75 WP 2.5 g per litre", "After symptoms: metalaxyl 8% + mancozeb 64% WP, 2.5 g per litre", "Or cymoxanil 8% + mancozeb 64% WP, 3 g per litre; repeat after 7-10 days"],
+      "ta": ["நோய்க்கு முன் (ஆபத்தான காலநிலையில்): மேன்கோசெப் 75 WP 1 லிட்டருக்கு 2.5 கிராம்", "அறிகுறிக்குப் பின்: மெட்டலாக்சில் 8% + மேன்கோசெப் 64% WP, 1 லிட்டருக்கு 2.5 கிராம்", "அல்லது சைமோக்சானில் 8% + மேன்கோசெப் 64% WP, 1 லிட்டருக்கு 3 கிராம்; 7-10 நாட்களில் மீண்டும் தெளிக்கவும்"]
+    },
+    "prevention": {
+      "en": ["Plant certified seed of resistant varieties (e.g. Kufri Jyoti, Kufri Giriraj)", "Cut and remove haulms 10 days before harvest", "Follow KrishiMitra weather alerts to time protective sprays"],
+      "ta": ["எதிர்ப்புத் திறன் கொண்ட ரகங்களின் (எ.கா. குஃப்ரி ஜோதி, குஃப்ரி கிரிராஜ்) சான்று பெற்ற விதைகளை நடவும்", "அறுவடைக்கு 10 நாட்களுக்கு முன் தண்டுகளை வெட்டி அகற்றவும்", "பாதுகாப்புத் தெளிப்பிற்கு கிருஷிமித்ரா வானிலை எச்சரிக்கைகளைப் பின்பற்றவும்"]
+    }
+  },
+
+  "Potato___healthy": {
+    "crop": {"en": "Potato", "ta": "உருளைக்கிழங்கு"},
+    "disease": {"en": "Healthy", "ta": "ஆரோக்கியமானது"},
+    "pathogen": "-",
+    "type": "healthy",
+    "severity": "none",
+    "causes": {"en": ["No disease found in this leaf"], "ta": ["இந்த இலையில் நோய் எதுவும் காணப்படவில்லை"]},
+    "symptoms": {"en": ["Even green colour, no spots"], "ta": ["சீரான பச்சை நிறம், புள்ளிகள் இல்லை"]},
+    "organic": {"en": ["Keep earthing up and adding organic manure"], "ta": ["தொடர்ந்து மண் அணைத்து, இயற்கை உரம் இடவும்"]},
+    "chemical": {"en": ["No chemical spray needed now; in cool rainy weather a protective mancozeb spray may be advised"], "ta": ["இப்போது ரசாயனத் தெளிப்பு தேவையில்லை; குளிர்ந்த மழைக் காலத்தில் பாதுகாப்பிற்காக மேன்கோசெப் தெளிக்கலாம்"]},
+    "prevention": {"en": ["Scan leaves every week, especially in foggy weather"], "ta": ["ஒவ்வொரு வாரமும், குறிப்பாக மூடுபனிக் காலத்தில் இலைகளை ஸ்கேன் செய்யவும்"]}
+  },
+
+  "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+    "crop": {"en": "Maize", "ta": "மக்காச்சோளம்"},
+    "disease": {"en": "Grey leaf spot", "ta": "சாம்பல் இலைப்புள்ளி நோய்"},
+    "pathogen": "Cercospora zeae-maydis (fungus)",
+    "type": "fungal",
+    "severity": "medium",
+    "causes": {
+      "en": ["Warm, humid weather with long dew periods", "Maize grown again on the same field", "Fungus survives on leftover maize stalks"],
+      "ta": ["நீண்ட நேரப் பனியுடன் கூடிய வெப்பமான, ஈரப்பதமான காலநிலை", "ஒரே வயலில் மீண்டும் மீண்டும் மக்காச்சோளம் பயிரிடுதல்", "மீதமுள்ள மக்காச்சோளத் தட்டைகளில் பூஞ்சை வாழும்"]
+    },
+    "symptoms": {
+      "en": ["Long, narrow, rectangular grey-brown spots between leaf veins", "Spots join and whole leaves dry", "Lower leaves are affected first"],
+      "ta": ["இலை நரம்புகளுக்கு இடையே நீளமான, குறுகிய, செவ்வக வடிவ சாம்பல்-பழுப்புப் புள்ளிகள்", "புள்ளிகள் இணைந்து முழு இலையும் காய்ந்துவிடும்", "முதலில் அடி இலைகள் பாதிக்கப்படும்"]
+    },
+    "organic": {
+      "en": ["Plough in or remove old maize residue", "Rotate with pulses or groundnut", "Use resistant hybrids"],
+      "ta": ["பழைய மக்காச்சோளக் கழிவுகளை உழுது புதைக்கவும் அல்லது அகற்றவும்", "பயறு வகைகள் அல்லது நிலக்கடலையுடன் பயிர் சுழற்சி செய்யவும்", "எதிர்ப்புத் திறன் கொண்ட வீரிய ஒட்டு ரகங்களைப் பயன்படுத்தவும்"]
+    },
+    "chemical": {
+      "en": ["Propiconazole 25 EC: 1 ml per litre of water", "Or mancozeb 75 WP: 2.5 g per litre", "Spray at first symptoms; repeat after 15 days if needed"],
+      "ta": ["புரோபிகோனசோல் 25 EC: 1 லிட்டர் தண்ணீருக்கு 1 மி.லி", "அல்லது மேன்கோசெப் 75 WP: 1 லிட்டருக்கு 2.5 கிராம்", "முதல் அறிகுறியில் தெளிக்கவும்; தேவைப்பட்டால் 15 நாட்களில் மீண்டும் தெளிக்கவும்"]
+    },
+    "prevention": {
+      "en": ["Do not grow maize after maize", "Keep correct plant spacing", "Avoid excess nitrogen"],
+      "ta": ["மக்காச்சோளத்திற்குப் பின் மீண்டும் மக்காச்சோளம் பயிரிட வேண்டாம்", "சரியான பயிர் இடைவெளி விடவும்", "அதிகப்படியான தழைச்சத்தைத் தவிர்க்கவும்"]
+    }
+  },
+
+  "Corn_(maize)___Common_rust_": {
+    "crop": {"en": "Maize", "ta": "மக்காச்சோளம்"},
+    "disease": {"en": "Common rust", "ta": "துரு நோய்"},
+    "pathogen": "Puccinia sorghi (fungus)",
+    "type": "fungal",
+    "severity": "medium",
+    "causes": {
+      "en": ["Cool to moderate temperatures (16-25°C) with high humidity", "Spores blown in by wind", "Susceptible hybrids"],
+      "ta": ["அதிக ஈரப்பதத்துடன் குளிர் முதல் மிதமான வெப்பநிலை (16-25°C)", "காற்றில் வித்துகள் பரவுதல்", "நோய் எளிதில் தாக்கும் ரகங்கள்"]
+    },
+    "symptoms": {
+      "en": ["Small, raised, rust-brown powdery spots on both sides of leaves", "Powder comes off on your fingers", "Severe cases: leaves yellow and dry"],
+      "ta": ["இலைகளின் இருபுறமும் சிறிய, உயர்ந்த, துரு-பழுப்பு நிறப் பொடிப் புள்ளிகள்", "தொட்டால் விரல்களில் பொடி ஒட்டும்", "தீவிர நிலையில் இலைகள் மஞ்சளாகிக் காய்ந்துவிடும்"]
+    },
+    "organic": {
+      "en": ["Remove the weed Oxalis (puliyarai), which hosts the fungus", "Sow on time; avoid late sowing", "Use rust-resistant hybrids"],
+      "ta": ["பூஞ்சைக்கு இடமளிக்கும் புளியாரைக் களையை அகற்றவும்", "சரியான நேரத்தில் விதைக்கவும்; தாமதமாக விதைப்பதைத் தவிர்க்கவும்", "துரு நோய் எதிர்ப்பு ரகங்களைப் பயன்படுத்தவும்"]
+    },
+    "chemical": {
+      "en": ["Mancozeb 75 WP: 2.5 g per litre of water", "Or propiconazole 25 EC: 1 ml per litre", "Spray when rust first appears; repeat after 10-15 days"],
+      "ta": ["மேன்கோசெப் 75 WP: 1 லிட்டர் தண்ணீருக்கு 2.5 கிராம்", "அல்லது புரோபிகோனசோல் 25 EC: 1 லிட்டருக்கு 1 மி.லி", "துரு முதலில் தெரியும்போது தெளிக்கவும்; 10-15 நாட்களில் மீண்டும் தெளிக்கவும்"]
+    },
+    "prevention": {
+      "en": ["Grow resistant hybrids", "Keep the field weed-free", "Check leaves weekly after 30 days of sowing"],
+      "ta": ["எதிர்ப்புத் திறன் கொண்ட ரகங்களைப் பயிரிடவும்", "வயலைக் களையின்றி வைக்கவும்", "விதைத்த 30 நாட்களுக்குப் பின் வாரந்தோறும் இலைகளைச் சரிபார்க்கவும்"]
+    }
+  },
+
+  "Corn_(maize)___Northern_Leaf_Blight": {
+    "crop": {"en": "Maize", "ta": "மக்காச்சோளம்"},
+    "disease": {"en": "Northern leaf blight", "ta": "இலைக்கருகல் நோய் (டர்சிகம்)"},
+    "pathogen": "Exserohilum turcicum (fungus)",
+    "type": "fungal",
+    "severity": "high",
+    "causes": {
+      "en": ["Moderate temperatures (18-27°C) with heavy dew", "Long wet periods", "Fungus survives on old maize residue"],
+      "ta": ["அதிகப் பனியுடன் மிதமான வெப்பநிலை (18-27°C)", "நீண்ட ஈரமான காலம்", "பழைய மக்காச்சோளக் கழிவுகளில் பூஞ்சை வாழும்"]
+    },
+    "symptoms": {
+      "en": ["Long, cigar-shaped grey-green to tan spots (3-15 cm)", "Spots start on lower leaves", "Heavy attack dries leaves and lowers grain weight"],
+      "ta": ["நீண்ட, சுருட்டு வடிவ சாம்பல்-பச்சை முதல் பழுப்பு நிறப் புள்ளிகள் (3-15 செ.மீ)", "அடி இலைகளில் தொடங்கும்", "கடும் தாக்குதலில் இலைகள் காய்ந்து, தானிய எடை குறையும்"]
+    },
+    "organic": {
+      "en": ["Remove and destroy infected crop residue", "Rotate with non-cereal crops", "Use resistant hybrids"],
+      "ta": ["பாதிக்கப்பட்ட பயிர்க் கழிவுகளை அகற்றி அழிக்கவும்", "தானியம் அல்லாத பயிர்களுடன் சுழற்சி செய்யவும்", "எதிர்ப்புத் திறன் கொண்ட ரகங்களைப் பயன்படுத்தவும்"]
+    },
+    "chemical": {
+      "en": ["Mancozeb 75 WP: 2.5 g per litre at first symptoms", "Or propiconazole 25 EC: 1 ml per litre", "Repeat after 10-15 days if the weather stays wet"],
+      "ta": ["முதல் அறிகுறியில் மேன்கோசெப் 75 WP: 1 லிட்டருக்கு 2.5 கிராம்", "அல்லது புரோபிகோனசோல் 25 EC: 1 லிட்டருக்கு 1 மி.லி", "ஈரமான காலநிலை நீடித்தால் 10-15 நாட்களில் மீண்டும் தெளிக்கவும்"]
+    },
+    "prevention": {
+      "en": ["Do not leave maize stalks in the field", "Balanced fertilizer; avoid excess nitrogen", "Grow tolerant hybrids in rainy seasons"],
+      "ta": ["மக்காச்சோளத் தட்டைகளை வயலில் விட வேண்டாம்", "சமச்சீர் உரம்; அதிகத் தழைச்சத்தைத் தவிர்க்கவும்", "மழைக் காலங்களில் தாங்கும் திறன் கொண்ட ரகங்களைப் பயிரிடவும்"]
+    }
+  },
+
+  "Corn_(maize)___healthy": {
+    "crop": {"en": "Maize", "ta": "மக்காச்சோளம்"},
+    "disease": {"en": "Healthy", "ta": "ஆரோக்கியமானது"},
+    "pathogen": "-",
+    "type": "healthy",
+    "severity": "none",
+    "causes": {"en": ["No disease found in this leaf"], "ta": ["இந்த இலையில் நோய் எதுவும் காணப்படவில்லை"]},
+    "symptoms": {"en": ["Even green colour, no spots or streaks"], "ta": ["சீரான பச்சை நிறம், புள்ளிகளோ கோடுகளோ இல்லை"]},
+    "organic": {"en": ["Keep the field weed-free and add compost"], "ta": ["வயலைக் களையின்றி வைத்து, மட்கிய உரம் இடவும்"]},
+    "chemical": {"en": ["No chemical spray needed now"], "ta": ["இப்போது எந்த ரசாயனத் தெளிப்பும் தேவையில்லை"]},
+    "prevention": {"en": ["Watch for fall armyworm and leaf spots every week"], "ta": ["ஒவ்வொரு வாரமும் படைப்புழு மற்றும் இலைப்புள்ளிகளைக் கவனிக்கவும்"]}
+  },
+
+  "Pepper,_bell___Bacterial_spot": {
+    "crop": {"en": "Capsicum / Chilli", "ta": "குடைமிளகாய் / மிளகாய்"},
+    "disease": {"en": "Bacterial spot", "ta": "பாக்டீரியா இலைப்புள்ளி நோய்"},
+    "pathogen": "Xanthomonas spp. (bacteria)",
+    "type": "bacterial",
+    "severity": "medium",
+    "causes": {
+      "en": ["Infected seed and seedlings", "Rain splash and overhead watering", "Warm, wet weather"],
+      "ta": ["பாதிக்கப்பட்ட விதைகள் மற்றும் நாற்றுகள்", "மழைத்துளி தெறிப்பு மற்றும் மேல்நிலைத் தெளிப்புப் பாசனம்", "வெப்பமான, ஈரமான காலநிலை"]
+    },
+    "symptoms": {
+      "en": ["Small water-soaked spots that turn brown", "Yellow leaves that fall early", "Raised, cracked spots on fruits"],
+      "ta": ["சிறிய நீர்க்கோர்த்த புள்ளிகள் பழுப்பாக மாறும்", "இலைகள் மஞ்சளாகி முன்கூட்டியே உதிரும்", "காய்களில் உயர்ந்த, வெடிப்புள்ள புள்ளிகள்"]
+    },
+    "organic": {
+      "en": ["Remove affected leaves and fallen leaves", "Spray Pseudomonas fluorescens 10 g per litre", "Treat seed with Pseudomonas (10 g per kg seed)"],
+      "ta": ["பாதிக்கப்பட்ட மற்றும் உதிர்ந்த இலைகளை அகற்றவும்", "சூடோமோனாஸ் ஃப்ளூரசன்ஸ் 1 லிட்டருக்கு 10 கிராம் தெளிக்கவும்", "விதைகளை சூடோமோனாஸ் கொண்டு (1 கிலோ விதைக்கு 10 கிராம்) நேர்த்தி செய்யவும்"]
+    },
+    "chemical": {
+      "en": ["Copper oxychloride 50 WP: 3 g per litre of water", "Or copper hydroxide 77 WP: 2 g per litre", "Repeat every 10-12 days in wet weather"],
+      "ta": ["காப்பர் ஆக்ஸிகுளோரைடு 50 WP: 1 லிட்டர் தண்ணீருக்கு 3 கிராம்", "அல்லது காப்பர் ஹைட்ராக்சைடு 77 WP: 1 லிட்டருக்கு 2 கிராம்", "ஈரமான காலத்தில் 10-12 நாட்களுக்கு ஒருமுறை தெளிக்கவும்"]
+    },
+    "prevention": {
+      "en": ["Use disease-free seedlings from a protected nursery", "Use drip irrigation", "Rotate with non-solanaceous crops"],
+      "ta": ["பாதுகாக்கப்பட்ட நாற்றங்காலில் இருந்து நோயற்ற நாற்றுகளைப் பயன்படுத்தவும்", "சொட்டு நீர்ப் பாசனம் பயன்படுத்தவும்", "பிற பயிர்களுடன் பயிர் சுழற்சி செய்யவும்"]
+    }
+  },
+
+  "Pepper,_bell___healthy": {
+    "crop": {"en": "Capsicum / Chilli", "ta": "குடைமிளகாய் / மிளகாய்"},
+    "disease": {"en": "Healthy", "ta": "ஆரோக்கியமானது"},
+    "pathogen": "-",
+    "type": "healthy",
+    "severity": "none",
+    "causes": {"en": ["No disease found in this leaf"], "ta": ["இந்த இலையில் நோய் எதுவும் காணப்படவில்லை"]},
+    "symptoms": {"en": ["Even green colour, no spots or curling"], "ta": ["சீரான பச்சை நிறம், புள்ளிகளோ சுருளோ இல்லை"]},
+    "organic": {"en": ["Neem oil spray (3 ml per litre) every 15 days keeps thrips and mites away"], "ta": ["15 நாட்களுக்கு ஒருமுறை வேப்ப எண்ணெய் (1 லிட்டருக்கு 3 மி.லி) தெளித்தால் இலைப்பேன், சிலந்திப் பேன் வராது"]},
+    "chemical": {"en": ["No chemical spray needed now"], "ta": ["இப்போது எந்த ரசாயனத் தெளிப்பும் தேவையில்லை"]},
+    "prevention": {"en": ["Check for leaf curl and thrips every week"], "ta": ["ஒவ்வொரு வாரமும் இலைச்சுருள் மற்றும் இலைப்பேன் உள்ளதா எனச் சரிபார்க்கவும்"]}
+  }
+}

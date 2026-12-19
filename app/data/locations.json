@@ -1,0 +1,22 @@
+[
+  {"id": "chennai",        "en": "Chennai",            "ta": "சென்னை",               "lat": 13.0827, "lon": 80.2707},
+  {"id": "coimbatore",     "en": "Coimbatore",         "ta": "கோயம்புத்தூர்",          "lat": 11.0168, "lon": 76.9558},
+  {"id": "cuddalore",      "en": "Cuddalore",          "ta": "கடலூர்",               "lat": 11.7480, "lon": 79.7714},
+  {"id": "dindigul",       "en": "Dindigul",           "ta": "திண்டுக்கல்",            "lat": 10.3673, "lon": 77.9803},
+  {"id": "erode",          "en": "Erode",              "ta": "ஈரோடு",                "lat": 11.3410, "lon": 77.7172},
+  {"id": "kanyakumari",    "en": "Nagercoil (Kanyakumari)", "ta": "நாகர்கோவில் (கன்னியாகுமரி)", "lat": 8.1833, "lon": 77.4119},
+  {"id": "krishnagiri",    "en": "Krishnagiri",        "ta": "கிருஷ்ணகிரி",           "lat": 12.5186, "lon": 78.2137},
+  {"id": "madurai",        "en": "Madurai",            "ta": "மதுரை",                "lat": 9.9252,  "lon": 78.1198},
+  {"id": "nagapattinam",   "en": "Nagapattinam",       "ta": "நாகப்பட்டினம்",          "lat": 10.7672, "lon": 79.8449},
+  {"id": "namakkal",       "en": "Namakkal",           "ta": "நாமக்கல்",              "lat": 11.2189, "lon": 78.1674},
+  {"id": "nilgiris",       "en": "Ooty (Nilgiris)",    "ta": "உதகமண்டலம் (நீலகிரி)",   "lat": 11.4102, "lon": 76.6950},
+  {"id": "salem",          "en": "Salem",              "ta": "சேலம்",                "lat": 11.6643, "lon": 78.1460},
+  {"id": "thanjavur",      "en": "Thanjavur",          "ta": "தஞ்சாவூர்",             "lat": 10.7870, "lon": 79.1378},
+  {"id": "theni",          "en": "Theni",              "ta": "தேனி",                 "lat": 10.0104, "lon": 77.4768},
+  {"id": "thoothukudi",    "en": "Thoothukudi",        "ta": "தூத்துக்குடி",            "lat": 8.7642,  "lon": 78.1348},
+  {"id": "tiruchirappalli","en": "Tiruchirappalli",    "ta": "திருச்சிராப்பள்ளி",       "lat": 10.7905, "lon": 78.7047},
+  {"id": "tirunelveli",    "en": "Tirunelveli",        "ta": "திருநெல்வேலி",           "lat": 8.7139,  "lon": 77.7567},
+  {"id": "tiruvannamalai", "en": "Tiruvannamalai",     "ta": "திருவண்ணாமலை",          "lat": 12.2253, "lon": 79.0747},
+  {"id": "vellore",        "en": "Vellore",            "ta": "வேலூர்",               "lat": 12.9165, "lon": 79.1325},
+  {"id": "villupuram",     "en": "Villupuram",         "ta": "விழுப்புரம்",            "lat": 11.9401, "lon": 79.4861}
+]

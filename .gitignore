@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets / local config
+.env
+
+# Runtime data (database + uploaded photos)
+data/*.db
+data/uploads/
+
+# Dataset (large; download with ml/download_dataset.py)
+ml/dataset/
+ml/plantvillage*/
+*.zip
+
+# Training artefacts. The trained model is small (~10 MB) and CAN be committed,
+# so it is NOT ignored here. Remove the "#" below if you prefer not to commit it.
+# models/*.keras
+ml/logs/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

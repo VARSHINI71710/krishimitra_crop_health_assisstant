@@ -1,0 +1,125 @@
+{
+  "_meta": {
+    "note": "Parameters for the rule-based resource optimizer. Kc = FAO-56 crop coefficients. NPK = typical Tamil Nadu blanket recommendation in kg per hectare (N : P2O5 : K2O). Baseline = a common traditional fixed irrigation habit, used only to estimate savings. Always prefer a soil-test (Soil Health Card) recommendation when available."
+  },
+  "crops": {
+    "paddy": {
+      "name": {"en": "Paddy (Rice)", "ta": "நெல்"},
+      "kc": {"initial": 1.05, "vegetative": 1.10, "flowering": 1.20, "maturity": 0.90},
+      "max_root_m": 0.5,
+      "p": 0.2,
+      "ponded": true,
+      "npk": [150, 50, 50],
+      "baseline": {"interval_days": 3, "depth_mm": 40},
+      "season_days": 120,
+      "disease_link": null
+    },
+    "tomato": {
+      "name": {"en": "Tomato", "ta": "தக்காளி"},
+      "kc": {"initial": 0.60, "vegetative": 0.85, "flowering": 1.15, "maturity": 0.80},
+      "max_root_m": 0.7,
+      "p": 0.40,
+      "ponded": false,
+      "npk": [150, 100, 50],
+      "baseline": {"interval_days": 5, "depth_mm": 50},
+      "season_days": 135,
+      "disease_link": "Tomato"
+    },
+    "maize": {
+      "name": {"en": "Maize", "ta": "மக்காச்சோளம்"},
+      "kc": {"initial": 0.30, "vegetative": 0.75, "flowering": 1.20, "maturity": 0.60},
+      "max_root_m": 1.0,
+      "p": 0.55,
+      "ponded": false,
+      "npk": [250, 75, 75],
+      "baseline": {"interval_days": 8, "depth_mm": 60},
+      "season_days": 110,
+      "disease_link": "Maize"
+    },
+    "chilli": {
+      "name": {"en": "Chilli / Capsicum", "ta": "மிளகாய் / குடைமிளகாய்"},
+      "kc": {"initial": 0.60, "vegetative": 0.85, "flowering": 1.05, "maturity": 0.90},
+      "max_root_m": 0.6,
+      "p": 0.30,
+      "ponded": false,
+      "npk": [120, 80, 80],
+      "baseline": {"interval_days": 6, "depth_mm": 50},
+      "season_days": 150,
+      "disease_link": "Capsicum / Chilli"
+    },
+    "groundnut": {
+      "name": {"en": "Groundnut", "ta": "நிலக்கடலை"},
+      "kc": {"initial": 0.40, "vegetative": 0.75, "flowering": 1.15, "maturity": 0.60},
+      "max_root_m": 0.5,
+      "p": 0.50,
+      "ponded": false,
+      "npk": [17, 34, 54],
+      "baseline": {"interval_days": 8, "depth_mm": 50},
+      "season_days": 110,
+      "disease_link": null
+    },
+    "cotton": {
+      "name": {"en": "Cotton", "ta": "பருத்தி"},
+      "kc": {"initial": 0.35, "vegetative": 0.75, "flowering": 1.18, "maturity": 0.70},
+      "max_root_m": 1.0,
+      "p": 0.65,
+      "ponded": false,
+      "npk": [80, 40, 40],
+      "baseline": {"interval_days": 10, "depth_mm": 60},
+      "season_days": 160,
+      "disease_link": null
+    },
+    "sugarcane": {
+      "name": {"en": "Sugarcane", "ta": "கரும்பு"},
+      "kc": {"initial": 0.40, "vegetative": 0.80, "flowering": 1.25, "maturity": 0.75},
+      "max_root_m": 1.2,
+      "p": 0.65,
+      "ponded": false,
+      "npk": [275, 63, 113],
+      "baseline": {"interval_days": 8, "depth_mm": 75},
+      "season_days": 360,
+      "disease_link": null
+    },
+    "potato": {
+      "name": {"en": "Potato", "ta": "உருளைக்கிழங்கு"},
+      "kc": {"initial": 0.50, "vegetative": 0.80, "flowering": 1.15, "maturity": 0.75},
+      "max_root_m": 0.4,
+      "p": 0.35,
+      "ponded": false,
+      "npk": [120, 240, 120],
+      "baseline": {"interval_days": 6, "depth_mm": 40},
+      "season_days": 110,
+      "disease_link": "Potato"
+    }
+  },
+
+  "soils": {
+    "sandy":    {"name": {"en": "Sandy soil", "ta": "மணல் மண்"},          "awc_mm_per_m": 70,  "percolation_mm": 10, "k_factor": 1.0,
+                 "note": {"en": "Sandy soil drains fast: water little and often, and split nitrogen into more small doses.", "ta": "மணல் மண்ணில் நீர் விரைவில் வடியும்: குறைவாக, அடிக்கடி பாசனம் செய்யவும்; தழைச்சத்தைச் சிறு சிறு அளவுகளாகப் பிரித்து இடவும்."}},
+    "red":      {"name": {"en": "Red soil", "ta": "செம்மண்"},              "awc_mm_per_m": 110, "percolation_mm": 6,  "k_factor": 1.0,
+                 "note": {"en": "Red soil is low in organic matter: add farmyard manure and zinc sulphate (25 kg per hectare) if the soil test shows zinc deficiency.", "ta": "செம்மண்ணில் அங்ககச் சத்து குறைவு: தொழுஉரம் இடவும்; மண் பரிசோதனையில் துத்தநாகக் குறைபாடு இருந்தால் ஹெக்டேருக்கு 25 கிலோ துத்தநாக சல்பேட் இடவும்."}},
+    "loamy":    {"name": {"en": "Loamy soil", "ta": "கலப்பு மண் (லோம்)"}, "awc_mm_per_m": 150, "percolation_mm": 5,  "k_factor": 1.0,
+                 "note": {"en": "Loamy soil holds water and nutrients well: follow the plan as given.", "ta": "கலப்பு மண் நீரையும் சத்துகளையும் நன்கு தக்கவைக்கும்: திட்டத்தை அப்படியே பின்பற்றவும்."}},
+    "alluvial": {"name": {"en": "Alluvial soil", "ta": "வண்டல் மண்"},        "awc_mm_per_m": 160, "percolation_mm": 4,  "k_factor": 1.0,
+                 "note": {"en": "Alluvial (delta) soil is fertile: avoid over-irrigation and excess nitrogen.", "ta": "வண்டல் (டெல்டா) மண் வளமானது: அதிகப் பாசனமும் அதிகத் தழைச்சத்தும் தவிர்க்கவும்."}},
+    "clay":     {"name": {"en": "Clay soil", "ta": "களிமண்"},              "awc_mm_per_m": 180, "percolation_mm": 2,  "k_factor": 1.0,
+                 "note": {"en": "Clay soil holds water for long: keep longer gaps between irrigations and avoid waterlogging.", "ta": "களிமண் நீரை நீண்ட நேரம் தக்கவைக்கும்: பாசன இடைவெளியை அதிகரிக்கவும்; நீர் தேங்குவதைத் தவிர்க்கவும்."}},
+    "black":    {"name": {"en": "Black soil", "ta": "கரிசல் மண்"},          "awc_mm_per_m": 190, "percolation_mm": 2,  "k_factor": 0.75,
+                 "note": {"en": "Black soil is usually rich in potash, so potash is reduced by 25% (confirm with a soil test). It cracks when dry: avoid long dry gaps.", "ta": "கரிசல் மண்ணில் பொதுவாகச் சாம்பல் சத்து அதிகம், எனவே சாம்பல் சத்து 25% குறைக்கப்பட்டுள்ளது (மண் பரிசோதனை மூலம் உறுதிப்படுத்தவும்). காய்ந்தால் வெடிக்கும்: நீண்ட வறண்ட இடைவெளியைத் தவிர்க்கவும்."}}
+  },
+
+  "stages": {
+    "initial":    {"name": {"en": "Sowing / early stage", "ta": "விதைப்பு / ஆரம்ப நிலை"},  "root_factor": 0.3},
+    "vegetative": {"name": {"en": "Vegetative growth",   "ta": "வளர்ச்சி நிலை"},          "root_factor": 0.6},
+    "flowering":  {"name": {"en": "Flowering",           "ta": "பூக்கும் நிலை"},          "root_factor": 1.0},
+    "maturity":   {"name": {"en": "Fruiting / maturity", "ta": "காய் / முதிர்ச்சி நிலை"}, "root_factor": 1.0}
+  },
+
+  "fertilizer_split": {
+    "_note": "Share of the season's total N, P and K given at each stage.",
+    "initial":    {"N": 0.25, "P": 1.0, "K": 0.5},
+    "vegetative": {"N": 0.50, "P": 0.0, "K": 0.0},
+    "flowering":  {"N": 0.25, "P": 0.0, "K": 0.5},
+    "maturity":   {"N": 0.0,  "P": 0.0, "K": 0.0}
+  }
+}

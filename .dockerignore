@@ -1,0 +1,29 @@
+# Keep the image small: only the app, frontend, data files and trained model go in.
+.git
+.gitignore
+.gitattributes
+.env
+.venv
+venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.vscode
+.idea
+.DS_Store
+
+# runtime data (each container starts with a fresh database)
+data/*.db
+data/uploads
+
+# training material
+ml/dataset
+ml/logs
+models/*_best.keras
+models/training_log_*.csv
+
+# not needed at runtime
+tests
+docs
+*.zip
+*.ipynb

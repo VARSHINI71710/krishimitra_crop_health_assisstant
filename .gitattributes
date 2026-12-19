@@ -1,0 +1,6 @@
+# Large model files are stored with Git LFS (GitHub limits normal files to 100 MB,
+# and Hugging Face needs LFS for model files in git pushes).
+# One-time setup on your computer:  git lfs install
+*.keras  filter=lfs diff=lfs merge=lfs -text
+*.tflite filter=lfs diff=lfs merge=lfs -text
+*.h5     filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,6 @@
+# Packages for training the model (not needed just to run the app)
+tensorflow>=2.16,<3.0      # on a laptop without GPU this also works, just slower
+numpy>=1.26
+pillow>=10.0
+matplotlib>=3.8            # training curves + confusion matrix images
+# kaggle>=1.6              # only if you use: python ml/download_dataset.py --source kaggle
